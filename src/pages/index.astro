@@ -1,0 +1,330 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Photo from '../components/Photo.astro';
+import QuickBook from '../components/QuickBook.astro';
+import ReviewList from '../components/ReviewList.astro';
+import site from '../data/site.json';
+import spaces from '../data/spaces.json';
+import explore from '../data/explore.json';
+import reviews from '../data/reviews.json';
+import amenities from '../data/amenities.json';
+import gallery from '../data/gallery.json';
+import { getImage } from 'astro:assets';
+import { photo, milesBetween } from '../lib/photos';
+
+const home: [number, number] = [site.location.approxLat, site.location.approxLng];
+const nearby = explore.places
+  .filter((p) => ['Five Points', 'Riverside Village', 'Lower Broadway', 'Shelby Bottoms Greenway', 'Nissan Stadium', 'Grand Ole Opry'].includes(p.name))
+  .map((p) => ({ ...p, miles: milesBetween(home, [p.lat, p.lng]) }))
+  .sort((a, b) => a.miles - b.miles);
+
+const schemaImages = await Promise.all(gallery.photos.slice(0, 12).map(async (p) => new URL((await getImage({ src: photo(p.image), width: 1600, format: 'jpg' })).src, Astro.site).href));
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'VacationRental',
+  name: site.name,
+  identifier: site.booking.propertyId,
+  url: new URL('/', Astro.site).href,
+  description: site.intro,
+  image: schemaImages,
+  latitude: site.location.approxLat,
+  longitude: site.location.approxLng,
+  address: { '@type': 'PostalAddress', addressLocality: site.location.city, addressRegion: site.location.region, postalCode: site.location.postalCode, addressCountry: 'US' },
+  checkinTime: '15:00',
+  checkoutTime: '11:00',
+  containsPlace: {
+    '@type': 'Accommodation',
+    additionalType: 'EntirePlace',
+    numberOfBedrooms: site.bedrooms,
+    numberOfBathroomsTotal: 4,
+    numberOfFullBathrooms: 3,
+    numberOfPartialBathrooms: 1,
+    bed: [{ '@type': 'BedDetails', numberOfBeds: site.beds }],
+    occupancy: { '@type': 'QuantitativeValue', value: site.maxGuests },
+    amenityFeature: ['ac', 'heating', 'kitchen', 'tv', 'washerDryer', 'wifi', 'ironingBoard', 'microwave', 'ovenStove', 'dishwasher', 'freeParking', 'fireplace', 'patio']
+      .map((n) => ({ '@type': 'LocationFeatureSpecification', name: n, value: true })),
+  },
+  ...(reviews.rating.value ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: reviews.rating.value, reviewCount: reviews.rating.count } } : {}),
+};
+const amenityCount = amenities.groups.reduce((n, g) => n + g.items.length, 0);
+---
+<Layout
+  title="Nasheast Townhaus | Luxury East Nashville Vacation Rental with Rooftop Deck"
+  description="Book direct at Nasheast Townhaus: a contemporary 4-bedroom, 3.5-bath East Nashville townhouse for up to 10 guests, with a private rooftop deck about 13 minutes from Broadway."
+  overlay
+  schema={schema}
+>
+  <section class="hero" aria-label="Welcome">
+    <div class="hero-media" aria-hidden="true">
+      {site.heroPhotos.map((p, i) => (
+        <div class={`hero-slide ${i === 0 ? 'is-on' : ''}`}>
+          <Photo name={p} alt="" eager={i === 0} sizes="100vw" widths={[800, 1200, 1600, 2000, 2400]} />
+        </div>
+      ))}
+    </div>
+    <div class="hero-shade"></div>
+    <div class="wrap hero-copy">
+      <p class="hero-place">East Nashville, Tennessee</p>
+      <h1 class="hero-h1">{site.headline}</h1>
+      <p class="hero-intro">{site.intro}</p>
+      <div class="hero-ctas">
+        <a class="btn btn--light" href="/book/" data-track="check_availability" data-track-where="hero">Check availability</a>
+        <a class="btn btn--ghost" href="/the-townhaus/">Explore the Townhaus</a>
+      </div>
+      <ul class="facts hero-facts" aria-label="At a glance">
+        {site.facts.map((f) => <li>{f}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap qb-wrap">
+    <QuickBook id="hero-qb" />
+  </div>
+
+  <section class="band intro">
+    <div class="wrap intro-grid">
+      <div class="intro-text reveal">
+        <p class="kicker">The Townhaus</p>
+        <h2>Room for everyone, and a rooftop to bring them back together.</h2>
+        <p class="lede">Four bedrooms, two living rooms and a private rooftop deck, set across four levels in one of Nashville's most loved neighborhoods. Spend the day on Broadway, then come home to a fire, a full kitchen and enough space that nobody has to share a bathroom queue for long.</p>
+        <a class="link" href="/the-townhaus/">See every room</a>
+      </div>
+      <figure class="intro-fig reveal">
+        <Photo name="living-lounge-chairs.jpg" sizes="(max-width: 860px) 100vw, 55vw" />
+      </figure>
+      <figure class="intro-fig2 reveal">
+        <Photo name="kitchen-galley.jpg" sizes="(max-width: 860px) 60vw, 26vw" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="band band--linen spaces" aria-labelledby="spaces-h">
+    <div class="wrap">
+      <div class="spaces-head">
+        <h2 id="spaces-h">Explore by space</h2>
+        <div class="spaces-tabs" role="tablist" aria-label="Spaces">
+          {spaces.spaces.map((s, i) => (
+            <button role="tab" id={`tab-${s.id}`} aria-controls={`panel-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.label}</button>
+          ))}
+        </div>
+      </div>
+      {spaces.spaces.map((s, i) => (
+        <div class="space" role="tabpanel" id={`panel-${s.id}`} aria-labelledby={`tab-${s.id}`} hidden={i !== 0}>
+          <figure class="space-main"><Photo name={s.photos[0]} sizes="(max-width: 860px) 100vw, 62vw" /></figure>
+          <div class="space-copy">
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+            <div class="space-thumbs">
+              {s.photos.slice(1, 3).map((p) => <Photo name={p} sizes="(max-width: 860px) 45vw, 14vw" widths={[400, 600, 800]} />)}
+            </div>
+            <a class="link" href={`/the-townhaus/#${s.id}`}>Read more<span class="sr-only"> about the {s.label.toLowerCase()}</span></a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="roof" aria-labelledby="roof-h">
+    <div class="roof-media" data-parallax><Photo name="rooftop-wide.jpg" sizes="100vw" widths={[800, 1200, 1600, 2400]} /></div>
+    <div class="wrap roof-copy reveal">
+      <p class="kicker">Level four</p>
+      <h2 id="roof-h">Evenings belong on the roof.</h2>
+      <p>A private deck with a turf lawn, cornhole, Adirondack chairs and a lounge around the fire table. Bring a drink up as the sun goes down.</p>
+      <a class="btn btn--light" href="/gallery/#rooftop">See the rooftop</a>
+    </div>
+  </section>
+
+  <section class="band direct" aria-labelledby="direct-h">
+    <div class="wrap direct-grid">
+      <div class="reveal">
+        <p class="kicker">Why book direct</p>
+        <h2 id="direct-h">Book with the people who look after the house.</h2>
+      </div>
+      <dl class="direct-list reveal">
+        <div><dt>Talk to your hosts</dt><dd>Questions go straight to the owners who care for the townhouse, before and during your stay.</dd></div>
+        <div><dt>The same live calendar</dt><dd>Availability is synced with our Airbnb and Vrbo listings in real time, so the dates you see are the dates that are open.</dd></div>
+        <div><dt>Every cost upfront</dt><dd>The nightly rate, cleaning fee, service fee and taxes are shown before you send a request. No surprises at checkout.</dd></div>
+        <div><dt>Secure checkout</dt><dd>Reservations and payments are handled by Hospitable, a dedicated vacation rental platform. You won't be charged when you send a request.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  {reviews.reviews.length > 0 && (
+    <section class="band band--linen" aria-labelledby="rev-h">
+      <div class="wrap">
+        <h2 id="rev-h" class="reveal">What guests say</h2>
+        <ReviewList limit={3} />
+        <a class="link" href="/reviews/">Read all reviews</a>
+      </div>
+    </section>
+  )}
+
+  <section class="band band--linen hood" aria-labelledby="hood-h">
+    <div class="wrap hood-grid">
+      <div class="hood-copy reveal">
+        <p class="kicker">The neighborhood</p>
+        <h2 id="hood-h">East Nashville, on your doorstep.</h2>
+        <p class="lede">Coffee shops, wine bars and some of the city's best small kitchens are a short drive away, and Broadway is {site.broadwayDrive}.</p>
+        <a class="link" href="/explore-nashville/">Explore Nashville</a>
+      </div>
+      <ol class="hood-list reveal">
+        {nearby.map((p) => (
+          <li><span class="hood-name">{p.name}</span><span class="hood-mi">{p.miles < 1 ? 'Under 1 mile' : `About ${p.miles.toFixed(1)} miles`}</span></li>
+        ))}
+        <li class="hood-note">Straight-line distances from the townhouse's general area. Drive times vary with traffic.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="final-h">
+    <div class="final-media"><Photo name="rooftop-fire-table.jpg" alt="" sizes="100vw" /></div>
+    <div class="wrap final-copy">
+      <h2 id="final-h">Your Nashville weekend starts here.</h2>
+      <p>Choose your dates to see live availability and the full price, including fees and taxes.</p>
+      <QuickBook id="final-qb" />
+      <p class="final-small">{amenityCount}+ amenities, check-in after {site.checkIn}, checkout by {site.checkOut}.</p>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Hero: slow crossfade between photographs (paused for reduced motion)
+  const slides = [...document.querySelectorAll<HTMLElement>('.hero-slide')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (slides.length > 1 && !reduce) {
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      slides[i].classList.remove('is-on');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('is-on');
+    }, 6500);
+  }
+
+  // Space tabs with arrow-key support
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.spaces-tabs [role=tab]')];
+  const select = (t: HTMLButtonElement) => {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(x.getAttribute('aria-controls')!)!;
+      p.hidden = !on;
+      if (on) { p.classList.remove('fade'); void p.offsetWidth; p.classList.add('fade'); }
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus();
+    });
+  });
+
+  // Subtle parallax on the rooftop band
+  const par = document.querySelector<HTMLElement>('[data-parallax]');
+  if (par && !reduce) {
+    let raf = 0;
+    const run = () => {
+      raf = 0;
+      const r = par.parentElement!.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      par.style.transform = `translate3d(0, ${(p * -8).toFixed(2)}%, 0) scale(1.12)`;
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
+    run();
+  }
+</script>
+
+<style>
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: var(--ivory); overflow: hidden; background: var(--charcoal); }
+  .hero-media, .hero-slide { position: absolute; inset: 0; }
+  .hero-slide { opacity: 0; transition: opacity 2.2s ease; }
+  .hero-slide.is-on { opacity: 1; }
+  .hero-slide :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 9s linear; }
+  .hero-slide.is-on :global(img) { transform: scale(1); }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 18 16 / 0.62) 0%, rgb(20 18 16 / 0.28) 55%, rgb(20 18 16 / 0.05) 100%), linear-gradient(180deg, rgb(20 18 16 / 0) 45%, rgb(20 18 16 / 0.55) 100%); }
+  .hero-copy { position: relative; padding-top: 140px; padding-bottom: clamp(120px, 14vh, 170px); }
+  .hero-place { font-size: 15px; letter-spacing: 0.08em; margin-bottom: 18px; opacity: 0.9; }
+  .hero-h1 { max-width: 11ch; font-weight: 500; text-shadow: 0 2px 30px rgb(0 0 0 / 0.25); }
+  .hero-intro { max-width: 34em; font-size: clamp(17px, 1.6vw, 20px); margin: 22px 0 34px; color: rgb(247 245 240 / 0.9); }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+  .hero-facts { font-size: 15px; letter-spacing: 0.04em; row-gap: 8px; }
+  .hero-facts li { border-color: rgb(247 245 240 / 0.5); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-place, .hero-h1, .hero-intro, .hero-ctas, .hero-facts { animation: rise 1.4s var(--ease) both; }
+    .hero-h1 { animation-delay: 0.12s; } .hero-intro { animation-delay: 0.3s; } .hero-ctas { animation-delay: 0.45s; } .hero-facts { animation-delay: 0.6s; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+
+  .qb-wrap { position: relative; z-index: 5; margin-top: -48px; }
+  @media (max-width: 760px) { .qb-wrap { margin-top: -24px; } .hero-copy { padding-bottom: 72px; } .hero-facts li { padding: 4px 14px; } }
+
+  .intro-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start; }
+  .intro-text { grid-column: 1 / span 5; padding-top: 4vw; }
+  .intro-text h2 { margin-bottom: 28px; }
+  .intro-text .lede { margin-bottom: 32px; }
+  .intro-fig { grid-column: 7 / span 6; grid-row: 1 / span 2; margin: 0; }
+  .intro-fig2 { grid-column: 5 / span 3; grid-row: 2; margin: -16vw 0 0; position: relative; border: 12px solid var(--ivory); }
+  .intro-fig :global(img), .intro-fig2 :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .intro-fig2 :global(img) { aspect-ratio: 1; }
+  @media (max-width: 860px) {
+    .intro-text, .intro-fig { grid-column: 1 / -1; }
+    .intro-fig { grid-row: auto; }
+    .intro-fig2 { grid-column: 5 / -1; grid-row: auto; margin-top: -90px; }
+  }
+
+  .spaces-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; margin-bottom: 40px; }
+  .spaces-tabs { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+  .spaces-tabs button { background: none; border: 0; padding: 10px 0; cursor: pointer; font: 400 clamp(18px, 1.8vw, 22px)/1 var(--serif); color: var(--ink-soft); border-bottom: 1px solid transparent; transition: color 0.4s, border-color 0.4s; min-height: 44px; }
+  .spaces-tabs button[aria-selected='true'] { color: var(--charcoal); border-color: var(--espresso); font-style: italic; }
+  .space { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: end; }
+  .space[hidden] { display: none; }
+  .space.fade { animation: fade 0.8s var(--ease); }
+  @keyframes fade { from { opacity: 0; } }
+  .space-main { margin: 0; }
+  .space-main :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .space-copy h3 { margin-bottom: 18px; }
+  .space-copy p { color: var(--ink-soft); }
+  .space-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 26px 0 30px; }
+  .space-thumbs :global(img) { aspect-ratio: 1; object-fit: cover; width: 100%; }
+  @media (max-width: 860px) { .space { grid-template-columns: 1fr; } }
+
+  .roof { position: relative; min-height: 88vh; display: flex; align-items: center; color: var(--ivory); overflow: hidden; background: var(--charcoal); }
+  .roof-media { position: absolute; inset: -10% 0; will-change: transform; transform: scale(1.12); }
+  .roof-media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .roof::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 18 16 / 0.72), rgb(20 18 16 / 0.15) 70%); }
+  .roof-copy { position: relative; z-index: 1; }
+  .roof-copy h2 { max-width: 9ch; margin-bottom: 22px; }
+  .roof-copy p { max-width: 28em; font-size: 19px; margin-bottom: 32px; color: rgb(247 245 240 / 0.9); }
+  .roof .kicker { color: var(--linen); }
+
+  .direct-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(32px, 6vw, 96px); }
+  .direct-grid h2 { max-width: 12ch; }
+  .direct-list { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  .direct-list div { border-top: 1px solid var(--line); padding: 26px 0 34px; }
+  .direct-list dt { font: 400 24px/1.2 var(--serif); margin-bottom: 10px; }
+  .direct-list dd { margin: 0; color: var(--ink-soft); font-size: 16px; }
+  @media (max-width: 860px) { .direct-grid, .direct-list { grid-template-columns: 1fr; } }
+
+  .hood-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+  .hood-copy h2 { margin-bottom: 24px; max-width: 12ch; }
+  .hood-copy .lede { margin-bottom: 30px; }
+  .hood-list { list-style: none; margin: 0; padding: 0; }
+  .hood-list li { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .hood-name { font: 400 22px/1.2 var(--serif); }
+  .hood-mi { color: var(--ink-soft); font-size: 15px; white-space: nowrap; }
+  .hood-list .hood-note { border: 0; font-size: 13px; color: var(--ink-soft); }
+  @media (max-width: 860px) { .hood-grid { grid-template-columns: 1fr; } }
+
+  .final { position: relative; color: var(--ivory); padding-block: clamp(96px, 14vw, 200px); overflow: hidden; }
+  .final-media { position: absolute; inset: 0; }
+  .final-media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .final::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgb(28 26 24 / 0.62); }
+  .final-copy { position: relative; z-index: 2; max-width: 980px; }
+  .final-copy h2 { max-width: 13ch; margin-bottom: 18px; }
+  .final-copy > p { font-size: 19px; margin-bottom: 36px; color: rgb(247 245 240 / 0.9); }
+  .final-small { margin-top: 20px; font-size: 14px !important; color: rgb(247 245 240 / 0.75) !important; }
+</style>

@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BookingWidget from '../components/BookingWidget.astro';
+import Photo from '../components/Photo.astro';
+import site from '../data/site.json';
+---
+<Layout title="Book Your Stay: Live Availability and Pricing" description="Check live availability and book Nasheast Townhaus direct. See the nightly rate, cleaning fee, service fee and taxes before you send your request. Secure checkout by Hospitable." hideStickyCta>
+  <section class="book wrap">
+    <div class="book-head">
+      <p class="kicker">Book your stay</p>
+      <h1>Choose your dates.</h1>
+      <p class="lede">The calendar is live and synced with our Airbnb and Vrbo listings. Pick your dates and guests to see the full price.</p>
+    </div>
+    <div class="book-widget">
+      <BookingWidget />
+    </div>
+    <div class="book-more">
+      <ul class="book-points">
+        <li><strong>You won't be charged yet.</strong> Sending a request doesn't charge your card. We review it and confirm by email.</li>
+        <li><strong>Every cost upfront.</strong> Nightly rate, cleaning fee, service fee and estimated taxes appear before you confirm.</li>
+        <li><strong>Secure checkout by Hospitable.</strong> Payment details are entered on Hospitable's checkout, never on this website.</li>
+        <li><strong>Good to know.</strong> Check-in after {site.checkIn}, checkout by {site.checkOut}. Up to {site.maxGuests} guests. No smoking, pets, parties or events.</li>
+      </ul>
+      <figure class="book-photo"><Photo name="rooftop-adirondack.jpg" sizes="(max-width: 960px) 100vw, 40vw" /></figure>
+      <p class="book-help">Questions about your dates, or a longer stay? <a class="link" href="/contact/">Message us</a></p>
+    </div>
+  </section>
+</Layout>
+<style>
+  .book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: 'head widget' 'more widget'; gap: 0 clamp(32px, 5vw, 80px); padding-block: clamp(40px, 6vw, 88px) clamp(72px, 9vw, 120px); align-items: start; }
+  .book-head { grid-area: head; }
+  .book-widget { grid-area: widget; position: sticky; top: calc(var(--header-h) + 20px); }
+  .book-more { grid-area: more; }
+  .book h1 { font-size: clamp(42px, 6vw, 76px); margin-bottom: 22px; }
+  .book .lede { margin-bottom: 30px; }
+  .book-points { list-style: none; margin: 0 0 36px; padding: 0; }
+  .book-points li { border-top: 1px solid var(--line); padding: 16px 0; color: var(--ink-soft); font-size: 16px; }
+  .book-points strong { color: var(--charcoal); font-weight: 500; display: block; }
+  .book-photo { margin: 0 0 24px; }
+  .book-photo :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .book-help { font-size: 16px; }
+  @media (max-width: 960px) {
+    .book { grid-template-columns: 1fr; grid-template-areas: 'head' 'widget' 'more'; }
+    .book-widget { position: static; margin: 0 calc(var(--gutter) * -1) 40px; }
+    .book-photo { display: none; }
+  }
+</style>

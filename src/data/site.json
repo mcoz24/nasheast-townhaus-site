@@ -1,0 +1,56 @@
+{
+  "name": "Nasheast Townhaus",
+  "url": "https://nasheasttownhaus.com",
+  "headline": "Make Nashville yours.",
+  "intro": "A contemporary four-bedroom townhouse in East Nashville, with a rooftop made for long evenings and Broadway about 13 minutes away by car.",
+  "heroPhotos": [
+    "src/assets/photos/living-fireplace.jpg",
+    "src/assets/photos/rooftop-fire-table.jpg",
+    "src/assets/photos/bedroom-barn-door.jpg",
+    "src/assets/photos/lounge-boucle.jpg"
+  ],
+  "facts": [
+    "10 guests",
+    "4 bedrooms",
+    "3.5 bathrooms",
+    "Rooftop deck"
+  ],
+  "maxGuests": 10,
+  "bedrooms": 4,
+  "beds": 6,
+  "bathrooms": 3.5,
+  "levels": 4,
+  "checkIn": "3:00 PM",
+  "checkOut": "11:00 AM",
+  "broadwayDrive": "about 13 minutes by car, depending on traffic",
+  "booking": {
+    "siteUuid": "cbae35e6",
+    "propertyId": "2546257",
+    "theme": "boutique"
+  },
+  "contact": {
+    "email": "",
+    "phone": "",
+    "instagram": "",
+    "facebook": "",
+    "airbnbUrl": "",
+    "vrboUrl": "",
+    "formAccessKey": "",
+    "_formHelp": "Free inquiry-form key from web3forms.com, created with the owner's email. Messages go to that inbox."
+  },
+  "analytics": {
+    "ga4Id": "",
+    "metaPixelId": "",
+    "googleAdsId": "",
+    "googleAdsBookingLabel": "",
+    "googleSiteVerification": ""
+  },
+  "location": {
+    "area": "East Nashville",
+    "city": "Nashville",
+    "region": "TN",
+    "postalCode": "37216",
+    "approxLat": 36.204,
+    "approxLng": -86.737
+  }
+}

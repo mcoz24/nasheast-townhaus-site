@@ -1,0 +1,324 @@
+{
+  "photos": [
+    {
+      "image": "src/assets/photos/living-fireplace.jpg",
+      "category": "living",
+      "alt": "Main living room with twin charcoal chesterfield sofas facing a modern gas fireplace"
+    },
+    {
+      "image": "src/assets/photos/living-lounge-chairs.jpg",
+      "category": "living",
+      "alt": "Living room with cognac lounge chairs, chesterfield sofas and colorful hat wall art"
+    },
+    {
+      "image": "src/assets/photos/living-dining-open-plan.jpg",
+      "category": "living",
+      "alt": "Open-plan dining table and living room with tall black-framed windows"
+    },
+    {
+      "image": "src/assets/photos/living-to-dining.jpg",
+      "category": "living",
+      "alt": "View from the living room toward the round dining table and staircase"
+    },
+    {
+      "image": "src/assets/photos/living-kitchen-view.jpg",
+      "category": "living",
+      "alt": "Living room opening onto the white kitchen"
+    },
+    {
+      "image": "src/assets/photos/dining-stairs.jpg",
+      "category": "kitchen",
+      "alt": "Round dining table for six beside the oak staircase"
+    },
+    {
+      "image": "src/assets/photos/dining-wine-fridge.jpg",
+      "category": "kitchen",
+      "alt": "Dining nook with wine fridge, white cabinetry and staircase"
+    },
+    {
+      "image": "src/assets/photos/kitchen-galley.jpg",
+      "category": "kitchen",
+      "alt": "Bright kitchen with quartz counters, stainless appliances and garden-view windows"
+    },
+    {
+      "image": "src/assets/photos/kitchen-range.jpg",
+      "category": "kitchen",
+      "alt": "Kitchen with gas range, microwave and island sink"
+    },
+    {
+      "image": "src/assets/photos/kitchen-island.jpg",
+      "category": "kitchen",
+      "alt": "Kitchen island with bar seating beside the living room"
+    },
+    {
+      "image": "src/assets/photos/kitchen-sink.jpg",
+      "category": "kitchen",
+      "alt": "Island sink and full-size refrigerator"
+    },
+    {
+      "image": "src/assets/photos/kitchen-detail.jpg",
+      "category": "kitchen",
+      "alt": "Kitchen sink detail with dishwasher"
+    },
+    {
+      "image": "src/assets/photos/coffee-bar.jpg",
+      "category": "kitchen",
+      "alt": "Coffee bar with espresso machine, drip coffee maker and toaster"
+    },
+    {
+      "image": "src/assets/photos/coffee-machines.jpg",
+      "category": "kitchen",
+      "alt": "Espresso and drip coffee makers"
+    },
+    {
+      "image": "src/assets/photos/coffee-drawer.jpg",
+      "category": "kitchen",
+      "alt": "Coffee station with a drawer of tea and coffee pods"
+    },
+    {
+      "image": "src/assets/photos/pantry.jpg",
+      "category": "kitchen",
+      "alt": "Pantry shelves stocked with small appliances and serving boards"
+    },
+    {
+      "image": "src/assets/photos/lounge-boucle.jpg",
+      "category": "living",
+      "alt": "Second living room with a sculptural tufted sofa and plenty of natural light"
+    },
+    {
+      "image": "src/assets/photos/lounge-windows.jpg",
+      "category": "living",
+      "alt": "Second living room with a wall of windows and a large TV"
+    },
+    {
+      "image": "src/assets/photos/lounge-wet-bar.jpg",
+      "category": "living",
+      "alt": "Second living room with a wet bar and beverage fridge"
+    },
+    {
+      "image": "src/assets/photos/lounge-sofas.jpg",
+      "category": "living",
+      "alt": "Second living room with curved white sofas and TV"
+    },
+    {
+      "image": "src/assets/photos/lounge-stairs.jpg",
+      "category": "living",
+      "alt": "Second living room with wet bar and staircase"
+    },
+    {
+      "image": "src/assets/photos/lounge-bar-detail.jpg",
+      "category": "living",
+      "alt": "Wet bar and lounge seating near a bedroom"
+    },
+    {
+      "image": "src/assets/photos/bedroom-barn-door.jpg",
+      "category": "bedrooms",
+      "alt": "Bedroom with skyline art, gold lamps and a sliding barn door"
+    },
+    {
+      "image": "src/assets/photos/bedroom-sitting-area.jpg",
+      "category": "bedrooms",
+      "alt": "Bedroom sitting area with sofa, desk and wall-mounted TV"
+    },
+    {
+      "image": "src/assets/photos/bedroom-skyline.jpg",
+      "category": "bedrooms",
+      "alt": "Bright bedroom with tall windows, sofa and soft rug"
+    },
+    {
+      "image": "src/assets/photos/bedroom-headboard.jpg",
+      "category": "bedrooms",
+      "alt": "Bed with padded headboard and Nashville skyline print"
+    },
+    {
+      "image": "src/assets/photos/bedroom-lounge.jpg",
+      "category": "bedrooms",
+      "alt": "Bedroom lounge corner with loveseat, desk and TV"
+    },
+    {
+      "image": "src/assets/photos/bedroom-wood.jpg",
+      "category": "bedrooms",
+      "alt": "Bedroom with walnut-tone bed, dresser and wall-mounted TV"
+    },
+    {
+      "image": "src/assets/photos/bedroom-windows.jpg",
+      "category": "bedrooms",
+      "alt": "Bedroom with a wall of windows"
+    },
+    {
+      "image": "src/assets/photos/bedroom-art.jpg",
+      "category": "bedrooms",
+      "alt": "Bedroom with brass lamps and framed art"
+    },
+    {
+      "image": "src/assets/photos/bedroom-calm.jpg",
+      "category": "bedrooms",
+      "alt": "Calm bedroom with natural light and wood nightstand"
+    },
+    {
+      "image": "src/assets/photos/bedroom-arched-mirror.jpg",
+      "category": "bedrooms",
+      "alt": "Bedroom with arched floor mirror and double closet"
+    },
+    {
+      "image": "src/assets/photos/bedroom-tv.jpg",
+      "category": "bedrooms",
+      "alt": "Bedroom with wall-mounted TV and double closet"
+    },
+    {
+      "image": "src/assets/photos/bedroom-closet.jpg",
+      "category": "bedrooms",
+      "alt": "Bedroom with TV and closet"
+    },
+    {
+      "image": "src/assets/photos/bunk-room.jpg",
+      "category": "bedrooms",
+      "alt": "Bunk room with oak bunk beds and a writing desk"
+    },
+    {
+      "image": "src/assets/photos/bunk-room-wide.jpg",
+      "category": "bedrooms",
+      "alt": "Bunk room with desk, rocking chair and window light"
+    },
+    {
+      "image": "src/assets/photos/bunk-room-dresser.jpg",
+      "category": "bedrooms",
+      "alt": "Bunk beds and dresser"
+    },
+    {
+      "image": "src/assets/photos/bunk-room-desk.jpg",
+      "category": "bedrooms",
+      "alt": "Bunk room desk and closet"
+    },
+    {
+      "image": "src/assets/photos/closet-shelving.jpg",
+      "category": "bedrooms",
+      "alt": "Walk-in closet with shelving"
+    },
+    {
+      "image": "src/assets/photos/walk-in-closet.jpg",
+      "category": "bedrooms",
+      "alt": "Walk-in closet with luggage rack opening to the bathroom"
+    },
+    {
+      "image": "src/assets/photos/bath-soaking-tub.jpg",
+      "category": "bathrooms",
+      "alt": "Spa-style bathroom with freestanding soaking tub and glass shower"
+    },
+    {
+      "image": "src/assets/photos/bath-tub-window.jpg",
+      "category": "bathrooms",
+      "alt": "Freestanding soaking tub beneath a clerestory window"
+    },
+    {
+      "image": "src/assets/photos/bath-shower-tub.jpg",
+      "category": "bathrooms",
+      "alt": "Glass-enclosed shower beside the soaking tub"
+    },
+    {
+      "image": "src/assets/photos/bath-rain-shower.jpg",
+      "category": "bathrooms",
+      "alt": "Marble-look walk-in shower with rain head"
+    },
+    {
+      "image": "src/assets/photos/bath-double-vanity.jpg",
+      "category": "bathrooms",
+      "alt": "Double vanity with stone counters and black mirrors"
+    },
+    {
+      "image": "src/assets/photos/bath-double-vanity-2.jpg",
+      "category": "bathrooms",
+      "alt": "Double vanity bathroom"
+    },
+    {
+      "image": "src/assets/photos/bath-vanity-pair.jpg",
+      "category": "bathrooms",
+      "alt": "Twin mirrors over a double vanity"
+    },
+    {
+      "image": "src/assets/photos/bath-glass-shower.jpg",
+      "category": "bathrooms",
+      "alt": "Bathroom with glass shower"
+    },
+    {
+      "image": "src/assets/photos/bath-marble-shower.jpg",
+      "category": "bathrooms",
+      "alt": "Bathroom with marble-look glass shower"
+    },
+    {
+      "image": "src/assets/photos/bath-vanity.jpg",
+      "category": "bathrooms",
+      "alt": "Bathroom vanity with stone counter"
+    },
+    {
+      "image": "src/assets/photos/bath-guest.jpg",
+      "category": "bathrooms",
+      "alt": "Guest bathroom"
+    },
+    {
+      "image": "src/assets/photos/bath-detail.jpg",
+      "category": "bathrooms",
+      "alt": "Vanity detail with hand soap and lotion"
+    },
+    {
+      "image": "src/assets/photos/powder-room.jpg",
+      "category": "bathrooms",
+      "alt": "Bathroom with stone vanity"
+    },
+    {
+      "image": "src/assets/photos/bath-and-bar.jpg",
+      "category": "bathrooms",
+      "alt": "Bathroom off the second living room"
+    },
+    {
+      "image": "src/assets/photos/rooftop-fire-table.jpg",
+      "category": "rooftop",
+      "alt": "Rooftop lounge with sectional seating around a fire table"
+    },
+    {
+      "image": "src/assets/photos/rooftop-wide.jpg",
+      "category": "rooftop",
+      "alt": "Rooftop deck with turf lawn, cornhole, Adirondack chairs and lounge"
+    },
+    {
+      "image": "src/assets/photos/rooftop-adirondack.jpg",
+      "category": "rooftop",
+      "alt": "Rooftop Adirondack chairs and cornhole under a blue sky"
+    },
+    {
+      "image": "src/assets/photos/rooftop-lounge.jpg",
+      "category": "rooftop",
+      "alt": "Rooftop sectional, fire table and cornhole"
+    },
+    {
+      "image": "src/assets/photos/rooftop-entry.jpg",
+      "category": "rooftop",
+      "alt": "Rooftop turf lawn and deck by the stair access door"
+    },
+    {
+      "image": "src/assets/photos/laundry.jpg",
+      "category": "details",
+      "alt": "Laundry room with full-size washer and dryer"
+    },
+    {
+      "image": "src/assets/photos/entry.jpg",
+      "category": "details",
+      "alt": "Entry hall and staircase"
+    },
+    {
+      "image": "src/assets/photos/entry-stairs.jpg",
+      "category": "details",
+      "alt": "Oak staircase from the entry"
+    },
+    {
+      "image": "src/assets/photos/opry-print.jpg",
+      "category": "details",
+      "alt": "Grand Ole Opry art print"
+    },
+    {
+      "image": "src/assets/photos/exterior-garage.jpg",
+      "category": "exterior",
+      "alt": "Exterior with private garage and driveway"
+    }
+  ]
+}

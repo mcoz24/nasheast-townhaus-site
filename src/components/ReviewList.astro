@@ -1,0 +1,23 @@
+---
+import reviews from '../data/reviews.json';
+interface Props { limit?: number; }
+const { limit } = Astro.props;
+type Review = { name: string; date: string; source: string; text: string; rating?: number };
+const list = (reviews.reviews as Review[]).slice(0, limit ?? undefined);
+---
+<div class="reviews">
+  {list.map((r) => (
+    <figure class="review reveal">
+      <blockquote><p>{r.text}</p></blockquote>
+      <figcaption><span class="r-name">{r.name}</span><span class="r-meta">{[r.date, r.source].filter(Boolean).join(', ')}</span></figcaption>
+    </figure>
+  ))}
+</div>
+<style>
+  .reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px; margin: 48px 0; }
+  .review { margin: 0; border-top: 1px solid var(--espresso); padding-top: 26px; }
+  .review blockquote { margin: 0 0 22px; font: italic 400 21px/1.5 var(--serif); }
+  .review figcaption { display: flex; flex-direction: column; font-size: 14px; }
+  .r-name { font-weight: 500; }
+  .r-meta { color: var(--ink-soft); }
+</style>

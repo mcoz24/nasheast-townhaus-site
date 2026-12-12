@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "title": "Booking and payment",
+      "items": [
+        { "q": "How do I book?", "a": "Pick your dates and number of guests in the booking calendar, review the full price, then send your request. The calendar is live, so the dates you see are the dates that are open." },
+        { "q": "Will I be charged when I send a request?", "a": "No. Sending a booking request doesn't charge you. Your hosts review it, and you'll hear back by email." },
+        { "q": "How is payment handled?", "a": "Checkout and payment are handled securely by Hospitable, the booking platform your hosts use for every reservation. Your card details are entered on Hospitable's secure checkout, never on this website." },
+        { "q": "What does the price include?", "a": "You'll see the nightly rate, cleaning fee, service fee and estimated taxes before you confirm. Rates change with the season and the day of the week." },
+        { "q": "Is there a minimum stay?", "a": "Yes. Minimum stays depend on the dates you choose, and the calendar shows the minimum for your dates." },
+        { "q": "What is the cancellation policy?", "a": "The cancellation policy for your stay is shown in full at checkout, before you send your request. If you have a question about it, message us first." }
+      ]
+    },
+    {
+      "title": "Your stay",
+      "items": [
+        { "q": "What time are check-in and checkout?", "a": "Check-in is after 3:00 PM and checkout is by 11:00 AM." },
+        { "q": "How many guests can stay?", "a": "Up to 10 guests, across four bedrooms and six beds." },
+        { "q": "Is there parking?", "a": "Yes, parking on the premises is free." },
+        { "q": "Can I work remotely from the townhouse?", "a": "Yes. There's wifi throughout and a dedicated workspace." },
+        { "q": "Where exactly is the townhouse?", "a": "In East Nashville, about 13 minutes by car to Broadway depending on traffic. For our guests' privacy and security, the full address is shared after your booking is confirmed." }
+      ]
+    },
+    {
+      "title": "House rules and accessibility",
+      "items": [
+        { "q": "What are the house rules?", "a": "No smoking, no pets, and no parties or events. The maximum is 10 guests." },
+        { "q": "Is the townhouse accessible?", "a": "The townhouse is spread over four levels connected by stairs, so it may not suit guests who can't manage stairs. Message us before booking and we'll answer any specific questions." }
+      ]
+    }
+  ]
+}

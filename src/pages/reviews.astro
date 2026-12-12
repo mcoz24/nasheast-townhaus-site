@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import ReviewList from '../components/ReviewList.astro';
+import site from '../data/site.json';
+import reviews from '../data/reviews.json';
+const has = reviews.reviews.length > 0;
+const links = [
+  site.contact.airbnbUrl && { href: site.contact.airbnbUrl, label: 'Read our reviews on Airbnb' },
+  site.contact.vrboUrl && { href: site.contact.vrboUrl, label: 'Read our reviews on Vrbo' },
+].filter(Boolean) as { href: string; label: string }[];
+---
+<Layout title="Guest Reviews" description="Verified reviews from guests who have stayed at Nasheast Townhaus in East Nashville." noindex={!has}>
+  <PageHead kicker="Guest reviews" title="In our guests' words" intro={reviews.rating.value ? `Rated ${reviews.rating.value} from ${reviews.rating.count} reviews on ${reviews.rating.source}.` : 'Reviews from guests who have stayed at the townhouse, shared word for word.'} />
+  <section class="wrap" style="padding-bottom:clamp(72px,10vw,140px)">
+    {has ? <ReviewList /> : <p class="lede">Guest reviews will appear here soon.</p>}
+    {links.length > 0 && <p style="display:flex;gap:28px;flex-wrap:wrap;margin-top:24px">{links.map((l) => <a class="link" href={l.href} rel="noopener">{l.label}</a>)}</p>}
+    <p style="margin-top:40px"><a class="btn" href="/book/" data-track="check_availability" data-track-where="reviews">Check availability</a></p>
+  </section>
+</Layout>

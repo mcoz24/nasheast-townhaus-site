@@ -1,0 +1,104 @@
+{
+  "intro": "East Nashville is where Nashville goes to eat, drink and hear music when it isn't on Broadway: tree-lined streets, bungalow wine bars, record shops and some of the city's best small kitchens. Here's where to start.",
+  "updated": "December 2026",
+  "places": [
+    {
+      "name": "Lower Broadway",
+      "category": "Music",
+      "area": "Downtown",
+      "lat": 36.1615,
+      "lng": -86.777,
+      "note": "The neon strip of honky-tonks with live music from late morning until late. About 13 minutes by car."
+    },
+    {
+      "name": "Ryman Auditorium",
+      "category": "Music",
+      "area": "Downtown",
+      "lat": 36.1612,
+      "lng": -86.7785,
+      "note": "The Mother Church of Country Music. Book a show or take the daytime tour."
+    },
+    {
+      "name": "Bridgestone Arena",
+      "category": "Events",
+      "area": "Downtown",
+      "lat": 36.1592,
+      "lng": -86.7785,
+      "note": "Big-name concerts and Nashville Predators hockey, right on Broadway."
+    },
+    {
+      "name": "Nissan Stadium",
+      "category": "Events",
+      "area": "East Bank",
+      "lat": 36.1665,
+      "lng": -86.7713,
+      "note": "Home of the Tennessee Titans and the city's stadium concerts, on the east bank of the river."
+    },
+    {
+      "name": "Grand Ole Opry",
+      "category": "Music",
+      "area": "Music Valley",
+      "lat": 36.2069,
+      "lng": -86.6921,
+      "note": "The long-running country music radio show, live on stage several nights a week."
+    },
+    {
+      "name": "Five Points",
+      "category": "Neighborhood",
+      "area": "East Nashville",
+      "lat": 36.1773,
+      "lng": -86.7497,
+      "note": "East Nashville's walkable heart: Bongo Java, Five Points Pizza, Margot Café & Bar, the 5 Spot for dancing, and Fanny's House of Music for vintage guitars."
+    },
+    {
+      "name": "Riverside Village",
+      "category": "Neighborhood",
+      "area": "East Nashville",
+      "lat": 36.2035,
+      "lng": -86.7215,
+      "note": "A small village of favorites: Dose Coffee & Tea, Ladybird Taco, Mitchell Delicatessen, lou for natural wine, and the Village Pub beer garden."
+    },
+    {
+      "name": "Inglewood and Gallatin Ave",
+      "category": "Neighborhood",
+      "area": "East Nashville",
+      "lat": 36.2115,
+      "lng": -86.731,
+      "note": "Elegy Coffee, cocktails at Fox Bar & Cocktail Club, Sid Gold's Request Room for piano karaoke, and records at Grimey's on Trinity Lane."
+    },
+    {
+      "name": "Shelby Bottoms Greenway",
+      "category": "Outdoors",
+      "area": "East Nashville",
+      "lat": 36.1735,
+      "lng": -86.7307,
+      "note": "Miles of paved and natural trails along the Cumberland River. Good for a morning run or a slow walk."
+    }
+  ],
+  "itineraries": [
+    {
+      "title": "The first night",
+      "steps": [
+        "Check in after 3:00 PM and head straight to the rooftop",
+        "Dinner and a drink in Five Points",
+        "Late show at the 5 Spot, or an early night by the fire"
+      ]
+    },
+    {
+      "title": "The big Broadway day",
+      "steps": [
+        "Slow coffee from the espresso machine",
+        "Afternoon tour of the Ryman Auditorium",
+        "Honky-tonks on Lower Broadway, then a rideshare home"
+      ]
+    },
+    {
+      "title": "A very East Nashville Sunday",
+      "steps": [
+        "Breakfast tacos in Riverside Village",
+        "Walk or bike the Shelby Bottoms Greenway",
+        "Records at Grimey's, then a long dinner close to home"
+      ]
+    }
+  ]
+}

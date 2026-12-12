@@ -1,0 +1,44 @@
+---
+// Official Hospitable Direct booking widget (dynamic loader, Aug 2026+).
+// The site UUID and property ID live in src/data/site.json. When the site moves to a
+// "Self-hosted" site in Hospitable, paste the new values from Hospitable's "Copy widget code".
+import site from '../data/site.json';
+const { siteUuid, propertyId, theme } = site.booking;
+---
+<div class="widget" id="booking-widget" data-booking-root>
+  <p class="widget-loading" data-widget-loading>Loading live availability…</p>
+  <noscript><p>Live availability needs JavaScript. You can also <a href={`https://booking.hospitable.com/widget/${siteUuid}/${propertyId}`}>book on Hospitable</a>.</p></noscript>
+</div>
+<script
+  is:inline
+  src="https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js"
+  data-site-uuid={siteUuid}
+  data-property-id={propertyId}
+  data-theme={theme}
+  data-container="booking-widget"
+  defer
+></script>
+<script is:inline>
+  // Pass the site language to the widget when it asks (mirrors Hospitable's own site code).
+  window.currentLocale = 'en';
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://booking.hospitable.com' || !e.data || e.data.type !== 'GET_HOSPITABLE_LANGUAGE') return;
+    if (e.source && e.source.postMessage) e.source.postMessage({ type: 'SET_HOSPITABLE_LANGUAGE', language: 'en' }, e.origin);
+  });
+  (function () {
+    var root = document.getElementById('booking-widget');
+    var mo = new MutationObserver(function () {
+      if (root.querySelector('iframe')) {
+        var l = root.querySelector('[data-widget-loading]'); if (l) l.remove();
+        mo.disconnect();
+        if (window.ntTrack) window.ntTrack('booking_widget_view', {});
+      }
+    });
+    mo.observe(root, { childList: true });
+  })();
+</script>
+<style>
+  .widget { min-height: 640px; background: #fff; padding: 8px; box-shadow: 0 1px 0 var(--line), 0 24px 60px -30px rgb(36 35 33 / 0.35); }
+  .widget :global(iframe) { display: block; width: 100%; }
+  .widget-loading { padding: 40px 24px; color: var(--ink-soft); font-size: 15px; }
+</style>

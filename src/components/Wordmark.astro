@@ -1,0 +1,13 @@
+---
+interface Props { class?: string; }
+const { class: cls = '' } = Astro.props;
+---
+<span class={`wordmark ${cls}`} role="img" aria-label="Nasheast Townhaus">
+  <span class="wm-a" aria-hidden="true">Nasheast</span>
+  <span class="wm-b" aria-hidden="true">Townhaus</span>
+</span>
+<style>
+  .wordmark { display: inline-flex; align-items: baseline; gap: 0.42em; line-height: 1; white-space: nowrap; }
+  .wm-a { font: 500 0.78em/1 var(--sans); letter-spacing: 0.32em; text-transform: uppercase; }
+  .wm-b { font-family: var(--serif); font-style: italic; font-size: 1.18em; font-variation-settings: 'opsz' 28; letter-spacing: 0; }
+</style>

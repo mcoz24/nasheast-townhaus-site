@@ -1,0 +1,15 @@
+# Old or alternate addresses that should land on the right page
+/home / 301
+/index.html / 301
+/townhaus /the-townhaus/ 301
+/the-townhaus /the-townhaus/ 301
+/photos /gallery/ 301
+/gallery /gallery/ 301
+/explore /explore-nashville/ 301
+/nashville /explore-nashville/ 301
+/book-now /book/ 301
+/booking /book/ 301
+/availability /book/ 301
+/reviews /reviews/ 301
+/faq /faq/ 301
+/contact /contact/ 301

@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import site from '../data/site.json';
+import explore from '../data/explore.json';
+import { milesBetween } from '../lib/photos';
+
+const home: [number, number] = [site.location.approxLat, site.location.approxLng];
+const places = explore.places.map((p) => ({ ...p, miles: milesBetween(home, [p.lat, p.lng]) })).sort((a, b) => a.miles - b.miles);
+const mapData = { home, places: places.map(({ name, lat, lng, category }) => ({ name, lat, lng, category })) };
+---
+<Layout
+  title="Explore Nashville: An East Nashville Guide from Nasheast Townhaus"
+  description="Where to eat, drink, hear live music and explore near Nasheast Townhaus in East Nashville, from Five Points and Riverside Village to Broadway, about 13 minutes away by car."
+  ogImage="opry-print.jpg"
+>
+  <PageHead kicker="Explore Nashville" title="The neighborhood guide" intro={explore.intro} />
+
+  <section class="wrap map-sec" aria-labelledby="map-h">
+    <h2 id="map-h" class="sr-only">Map</h2>
+    <div class="map" id="map" role="region" aria-label="Map of places near the townhouse. The shaded circle shows the townhouse's general area."></div>
+    <p class="map-note">The shaded circle shows the general area of the townhouse. The exact address is shared after booking. Distances below are straight-line from that area; drive times depend on traffic.</p>
+  </section>
+
+  <section class="band places" aria-labelledby="places-h">
+    <div class="wrap">
+      <h2 id="places-h" class="reveal">Places we send our guests</h2>
+      <ol class="place-list">
+        {places.map((p) => (
+          <li class="place reveal">
+            <div class="place-head">
+              <h3>{p.name}</h3>
+              <span class="place-mi">{p.miles < 1 ? 'Under 1 mile' : `About ${p.miles.toFixed(1)} miles`}</span>
+            </div>
+            <p class="place-meta">{p.category}, {p.area}</p>
+            <p>{p.note}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="updated">Last reviewed {explore.updated}. Openings and hours change, so check before you go.</p>
+    </div>
+  </section>
+
+  <section class="band band--dark itins" aria-labelledby="itin-h">
+    <div class="wrap">
+      <h2 id="itin-h" class="reveal">Three ways to spend a day</h2>
+      <div class="itin-grid">
+        {explore.itineraries.map((it) => (
+          <div class="itin reveal">
+            <h3>{it.title}</h3>
+            <ol>{it.steps.map((s) => <li>{s}</li>)}</ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band ex-cta">
+    <div class="wrap ex-cta-grid">
+      <figure class="reveal"><Photo name="opry-print.jpg" sizes="(max-width: 860px) 100vw, 40vw" /></figure>
+      <div class="reveal">
+        <h2>Come home to the rooftop.</h2>
+        <p class="lede">After a day out, the townhouse is a quiet place to land, with Broadway {site.broadwayDrive}.</p>
+        <a class="btn" href="/book/" data-track="check_availability" data-track-where="explore">Check availability</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script define:vars={{ mapData }} is:inline>window.__mapData = mapData;</script>
+<script>
+  import 'leaflet/dist/leaflet.css';
+  const el = document.getElementById('map')!;
+  const io = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const L = (await import('leaflet')).default;
+    const d = (window as any).__mapData as { home: [number, number]; places: { name: string; lat: number; lng: number; category: string }[] };
+    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+    L.circle(d.home, { radius: 450, color: '#493b32', weight: 1, fillColor: '#493b32', fillOpacity: 0.22 })
+      .addTo(map).bindTooltip('Nasheast Townhaus (general area)', { permanent: true, direction: 'top', className: 'nt-tip nt-tip--home' });
+    const pts: [number, number][] = [d.home];
+    for (const p of d.places) {
+      pts.push([p.lat, p.lng]);
+      L.circleMarker([p.lat, p.lng], { radius: 6, color: '#242321', weight: 1.5, fillColor: '#b29a72', fillOpacity: 1 })
+        .addTo(map).bindTooltip(p.name, { direction: 'top', className: 'nt-tip' });
+    }
+    map.fitBounds(L.latLngBounds(pts), { padding: [30, 30] });
+  }, { rootMargin: '200px' });
+  io.observe(el);
+</script>
+
+<style>
+  .map-sec { margin-bottom: 16px; }
+  .map { height: clamp(360px, 60vh, 620px); background: var(--linen); filter: saturate(0.35) sepia(0.12); }
+  .map-note { font-size: 14px; color: var(--ink-soft); margin-top: 14px; max-width: 60em; }
+  :global(.nt-tip) { font-family: var(--sans); font-size: 13px; border-radius: 1px; }
+  :global(.nt-tip--home) { background: var(--espresso); color: var(--ivory); border: 0; }
+
+  .places h2 { margin-bottom: 40px; }
+  .place-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 5vw, 80px); }
+  .place { border-top: 1px solid var(--line); padding: 26px 0 30px; }
+  .place-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .place h3 { font-size: clamp(24px, 2.4vw, 30px); }
+  .place-mi { font-size: 14px; color: var(--ink-soft); white-space: nowrap; }
+  .place-meta { font-size: 14px; color: var(--espresso); margin: 6px 0 10px; }
+  .place p:last-child { color: var(--ink-soft); margin: 0; }
+  .updated { margin-top: 32px; font-size: 14px; color: var(--ink-soft); }
+  @media (max-width: 760px) { .place-list { grid-template-columns: 1fr; } }
+
+  .itins h2 { margin-bottom: 48px; }
+  .itin-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); }
+  .itin h3 { margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid rgb(247 245 240 / 0.25); }
+  .itin ol { margin: 0; padding-left: 1.2em; color: rgb(247 245 240 / 0.8); }
+  .itin li { padding: 6px 0; }
+  .itin li::marker { color: var(--brass); font-family: var(--serif); }
+  @media (max-width: 860px) { .itin-grid { grid-template-columns: 1fr; } }
+
+  .ex-cta-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .ex-cta figure { margin: 0; }
+  .ex-cta :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .ex-cta h2 { margin-bottom: 22px; }
+  .ex-cta .lede { margin-bottom: 30px; }
+  @media (max-width: 860px) { .ex-cta-grid { grid-template-columns: 1fr; } }
+</style>

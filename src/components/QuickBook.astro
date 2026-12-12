@@ -1,0 +1,80 @@
+---
+// Date and guest picker that hands off to the live Hospitable calendar on /book/.
+// Hospitable's loader reads checkin, checkout and adults from the page URL and pre-fills the widget.
+interface Props { tone?: 'light' | 'dark'; id?: string; }
+const { tone = 'light', id = 'qb' } = Astro.props;
+---
+<form class={`qb qb--${tone}`} action="/book/" method="get" data-quickbook novalidate>
+  <div class="qb-field">
+    <label for={`${id}-in`}>Check-in</label>
+    <input id={`${id}-in`} name="checkin" type="date" required />
+  </div>
+  <div class="qb-field">
+    <label for={`${id}-out`}>Checkout</label>
+    <input id={`${id}-out`} name="checkout" type="date" required />
+  </div>
+  <div class="qb-field qb-guests">
+    <label for={`${id}-g`}>Guests</label>
+    <select id={`${id}-g`} name="adults">
+      {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => <option value={n} selected={n === 2}>{n} {n === 1 ? 'guest' : 'guests'}</option>)}
+    </select>
+  </div>
+  <button class={`btn ${tone === 'dark' ? 'btn--light' : ''}`} type="submit">Check availability</button>
+  <p class="qb-msg" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  document.querySelectorAll<HTMLFormElement>('[data-quickbook]').forEach((f) => {
+    const cin = f.elements.namedItem('checkin') as HTMLInputElement;
+    const cout = f.elements.namedItem('checkout') as HTMLInputElement;
+    const msg = f.querySelector('.qb-msg')!;
+    const today = new Date();
+    cin.min = iso(today);
+    cout.min = iso(new Date(today.getTime() + 864e5));
+    cin.addEventListener('change', () => {
+      if (!cin.value) return;
+      const next = new Date(cin.value + 'T12:00:00');
+      next.setDate(next.getDate() + 1);
+      cout.min = iso(next);
+      if (!cout.value || cout.value <= cin.value) { next.setDate(next.getDate() + 1); cout.value = iso(next); }
+    });
+    f.addEventListener('submit', (e) => {
+      msg.textContent = '';
+      // Dates are optional: with none chosen, the visitor simply lands on the live calendar.
+      if (!cin.value && !cout.value) {
+        e.preventDefault();
+        (window as any).ntTrack?.('check_availability', { location: 'quickbook' });
+        location.href = '/book/?adults=' + (f.elements.namedItem('adults') as HTMLSelectElement).value;
+        return;
+      }
+      if (!cin.value || !cout.value || cout.value <= cin.value) {
+        e.preventDefault();
+        msg.textContent = 'Choose a checkout date after your check-in date.';
+        return;
+      }
+      (window as any).ntTrack?.('booking_search', { checkin: cin.value, checkout: cout.value });
+    });
+  });
+</script>
+
+<style>
+  .qb { display: grid; grid-template-columns: 1fr 1fr 0.9fr auto; align-items: stretch; gap: 0; background: var(--ivory); color: var(--charcoal); box-shadow: 0 30px 60px -30px rgb(20 18 16 / 0.45); }
+  .qb-field { display: flex; flex-direction: column; padding: 14px 20px 10px; border-right: 1px solid var(--line); }
+  .qb label { font-size: 13px; color: var(--ink-soft); letter-spacing: 0.02em; }
+  .qb input, .qb select { border: 0; background: transparent; font-size: 16px; padding: 6px 0 4px; min-height: 36px; width: 100%; appearance: none; -webkit-appearance: none; color: var(--charcoal); }
+  .qb input:focus-visible, .qb select:focus-visible { outline: none; }
+  .qb-field:focus-within { box-shadow: inset 0 -2px 0 var(--brass); }
+  .qb .btn { min-height: 68px; border-radius: 0; padding: 0 30px; }
+  .qb-msg { grid-column: 1 / -1; margin: 0; font-size: 14px; color: #8a2f1f; padding: 0 20px; }
+  .qb-msg:empty { display: none; }
+  .qb-msg:not(:empty) { padding: 10px 20px; }
+  @media (max-width: 760px) {
+    .qb { grid-template-columns: 1fr 1fr; }
+    .qb-field:nth-child(2) { border-right: 0; }
+    .qb-guests { grid-column: 1 / -1; border-right: 0; border-top: 1px solid var(--line); }
+    .qb-field:nth-child(1), .qb-field:nth-child(2) { border-bottom: 0; }
+    .qb .btn { grid-column: 1 / -1; min-height: 56px; }
+  }
+</style>

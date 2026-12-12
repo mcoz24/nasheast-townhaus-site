@@ -1,0 +1,78 @@
+# One-time import of the Hospitable listing photos into the site (run from repo root).
+import json, sys
+from PIL import Image
+RAW = sys.argv[1]
+M = [
+ (0,"living-fireplace","living","Main living room with twin charcoal chesterfield sofas facing a modern gas fireplace"),
+ (4,"living-lounge-chairs","living","Living room with cognac lounge chairs, chesterfield sofas and colorful hat wall art"),
+ (56,"living-dining-open-plan","living","Open-plan dining table and living room with tall black-framed windows"),
+ (1,"living-to-dining","living","View from the living room toward the round dining table and staircase"),
+ (5,"living-kitchen-view","living","Living room opening onto the white kitchen"),
+ (8,"dining-stairs","kitchen","Round dining table for six beside the oak staircase"),
+ (45,"dining-wine-fridge","kitchen","Dining nook with wine fridge, white cabinetry and staircase"),
+ (44,"kitchen-galley","kitchen","Bright kitchen with quartz counters, stainless appliances and garden-view windows"),
+ (2,"kitchen-range","kitchen","Kitchen with gas range, microwave and island sink"),
+ (3,"kitchen-island","kitchen","Kitchen island with bar seating beside the living room"),
+ (6,"kitchen-sink","kitchen","Island sink and full-size refrigerator"),
+ (63,"kitchen-detail","kitchen","Kitchen sink detail with dishwasher"),
+ (64,"coffee-bar","kitchen","Coffee bar with espresso machine, drip coffee maker and toaster"),
+ (66,"coffee-machines","kitchen","Espresso and drip coffee makers"),
+ (7,"coffee-drawer","kitchen","Coffee station with a drawer of tea and coffee pods"),
+ (65,"pantry","kitchen","Pantry shelves stocked with small appliances and serving boards"),
+ (21,"lounge-boucle","living","Second living room with a sculptural tufted sofa and plenty of natural light"),
+ (22,"lounge-windows","living","Second living room with a wall of windows and a large TV"),
+ (23,"lounge-wet-bar","living","Second living room with a wet bar and beverage fridge"),
+ (24,"lounge-sofas","living","Second living room with curved white sofas and TV"),
+ (25,"lounge-stairs","living","Second living room with wet bar and staircase"),
+ (50,"lounge-bar-detail","living","Wet bar and lounge seating near a bedroom"),
+ (51,"bedroom-barn-door","bedrooms","Bedroom with skyline art, gold lamps and a sliding barn door"),
+ (52,"bedroom-sitting-area","bedrooms","Bedroom sitting area with sofa, desk and wall-mounted TV"),
+ (27,"bedroom-skyline","bedrooms","Bright bedroom with tall windows, sofa and soft rug"),
+ (28,"bedroom-headboard","bedrooms","Bed with padded headboard and Nashville skyline print"),
+ (29,"bedroom-lounge","bedrooms","Bedroom lounge corner with loveseat, desk and TV"),
+ (18,"bedroom-wood","bedrooms","Bedroom with walnut-tone bed, dresser and wall-mounted TV"),
+ (19,"bedroom-windows","bedrooms","Bedroom with a wall of windows"),
+ (11,"bedroom-art","bedrooms","Bedroom with brass lamps and framed art"),
+ (12,"bedroom-calm","bedrooms","Calm bedroom with natural light and wood nightstand"),
+ (57,"bedroom-arched-mirror","bedrooms","Bedroom with arched floor mirror and double closet"),
+ (46,"bedroom-tv","bedrooms","Bedroom with wall-mounted TV and double closet"),
+ (13,"bedroom-closet","bedrooms","Bedroom with TV and closet"),
+ (48,"bunk-room","bedrooms","Bunk room with oak bunk beds and a writing desk"),
+ (15,"bunk-room-wide","bedrooms","Bunk room with desk, rocking chair and window light"),
+ (16,"bunk-room-dresser","bedrooms","Bunk beds and dresser"),
+ (17,"bunk-room-desk","bedrooms","Bunk room desk and closet"),
+ (30,"closet-shelving","bedrooms","Walk-in closet with shelving"),
+ (53,"walk-in-closet","bedrooms","Walk-in closet with luggage rack opening to the bathroom"),
+ (33,"bath-soaking-tub","bathrooms","Spa-style bathroom with freestanding soaking tub and glass shower"),
+ (34,"bath-tub-window","bathrooms","Freestanding soaking tub beneath a clerestory window"),
+ (35,"bath-shower-tub","bathrooms","Glass-enclosed shower beside the soaking tub"),
+ (61,"bath-rain-shower","bathrooms","Marble-look walk-in shower with rain head"),
+ (60,"bath-double-vanity","bathrooms","Double vanity with stone counters and black mirrors"),
+ (31,"bath-double-vanity-2","bathrooms","Double vanity bathroom"),
+ (32,"bath-vanity-pair","bathrooms","Twin mirrors over a double vanity"),
+ (14,"bath-glass-shower","bathrooms","Bathroom with glass shower"),
+ (20,"bath-marble-shower","bathrooms","Bathroom with marble-look glass shower"),
+ (47,"bath-vanity","bathrooms","Bathroom vanity with stone counter"),
+ (49,"bath-guest","bathrooms","Guest bathroom"),
+ (58,"bath-detail","bathrooms","Vanity detail with hand soap and lotion"),
+ (59,"powder-room","bathrooms","Bathroom with stone vanity"),
+ (26,"bath-and-bar","bathrooms","Bathroom off the second living room"),
+ (39,"rooftop-fire-table","rooftop","Rooftop lounge with sectional seating around a fire table"),
+ (54,"rooftop-wide","rooftop","Rooftop deck with turf lawn, cornhole, Adirondack chairs and lounge"),
+ (55,"rooftop-adirondack","rooftop","Rooftop Adirondack chairs and cornhole under a blue sky"),
+ (40,"rooftop-lounge","rooftop","Rooftop sectional, fire table and cornhole"),
+ (38,"rooftop-entry","rooftop","Rooftop turf lawn and deck by the stair access door"),
+ (36,"laundry","details","Laundry room with full-size washer and dryer"),
+ (9,"entry","details","Entry hall and staircase"),
+ (10,"entry-stairs","details","Oak staircase from the entry"),
+ (37,"opry-print","details","Grand Ole Opry art print"),
+ (42,"exterior-garage","exterior","Exterior with private garage and driveway"),
+]
+out=[]
+for i,slug,cat,alt in M:
+  im=Image.open(f"{RAW}/{i:02d}.jpg").convert("RGB")
+  im.thumbnail((2400,2400), Image.LANCZOS)
+  im.save(f"src/assets/photos/{slug}.jpg", quality=86, optimize=True, progressive=True)
+  out.append({"image":f"{slug}.jpg","category":cat,"alt":alt})
+json.dump({"photos":out}, open("src/data/gallery.json","w"), indent=2)
+print(len(out))

@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import site from '../data/site.json';
+---
+<Layout title="Contact Us" description="Questions about Nasheast Townhaus or your dates? Send the hosts a message, or check live availability and book direct.">
+  <PageHead kicker="Contact" title="Talk to your hosts" intro="Planning a group trip, wondering about a longer stay, or just want to ask a question before you book? Send us a note and we'll reply by email." />
+  <section class="wrap contact">
+    <form class="cform" method="POST" action="https://api.web3forms.com/submit" data-contact data-ready={site.contact.formAccessKey ? 'true' : 'false'}>
+      <input type="hidden" name="access_key" value={site.contact.formAccessKey} />
+      <input type="hidden" name="subject" value="New inquiry from nasheasttownhaus.com" />
+      <input type="hidden" name="from_name" value="Nasheast Townhaus website" />
+      <input type="hidden" name="redirect" value={new URL('/thanks/', Astro.site).href} />
+      <p class="hp" aria-hidden="true"><label>Leave empty <input type="checkbox" name="botcheck" tabindex="-1" /></label></p>
+      <div class="row">
+        <label class="f"><span>Name</span><input name="name" autocomplete="name" required /></label>
+        <label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+      </div>
+      <div class="row row--3">
+        <label class="f"><span>Check-in <em>(optional)</em></span><input name="checkin" type="date" /></label>
+        <label class="f"><span>Checkout <em>(optional)</em></span><input name="checkout" type="date" /></label>
+        <label class="f"><span>Guests <em>(optional)</em></span>
+          <select name="guests"><option value="">Select</option>{Array.from({ length: 10 }, (_, i) => <option>{i + 1}</option>)}</select>
+        </label>
+      </div>
+      <label class="f"><span>Phone <em>(optional)</em></span><input name="phone" type="tel" autocomplete="tel" /></label>
+      <label class="f"><span>Message</span><textarea name="message" rows="6" required></textarea></label>
+      <p class="fine">Please don't include card or payment details. Bookings and payments are only taken through our secure Hospitable checkout.</p>
+      <button class="btn" type="submit">Send message</button>
+      <p class="cform-status" role="status" aria-live="polite"></p>
+    </form>
+    <aside class="c-side">
+      <figure><Photo name="dining-wine-fridge.jpg" sizes="(max-width: 860px) 100vw, 34vw" /></figure>
+      <h2>Ready to book?</h2>
+      <p>The fastest way to secure your dates is the live calendar. You'll see the full price before you send a request.</p>
+      <a class="btn btn--ghost" href="/book/" data-track="check_availability" data-track-where="contact">Check availability</a>
+      {(site.contact.email || site.contact.phone) && (
+        <div class="c-direct">
+          {site.contact.email && <p><a class="link" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>}
+          {site.contact.phone && <p><a class="link" href={`tel:${site.contact.phone.replace(/[^+\d]/g, '')}`}>{site.contact.phone}</a></p>}
+        </div>
+      )}
+      <p class="c-addr">East Nashville, TN {site.location.postalCode}. The exact address is shared with confirmed guests.</p>
+    </aside>
+  </section>
+</Layout>
+<script>
+  const f = document.querySelector<HTMLFormElement>('[data-contact]')!;
+  const st = f.querySelector('.cform-status')!;
+  f.addEventListener('submit', async (e) => {
+    if (!f.checkValidity()) return;
+    e.preventDefault();
+    const btn = f.querySelector('button')!;
+    btn.disabled = true; st.textContent = 'Sending…';
+    if (f.dataset.ready !== 'true') {
+      st.textContent = 'The inquiry form is not connected yet. Please use the booking calendar to send a request.';
+      btn.disabled = false;
+      return;
+    }
+    try {
+      const data = Object.fromEntries(new FormData(f) as any);
+      const r = await fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.success === false) throw new Error(String(r.status));
+      (window as any).ntTrack?.('contact_submit', {});
+      location.href = '/thanks/';
+    } catch {
+      st.textContent = "Your message didn't send. Check your connection and try again.";
+      btn.disabled = false;
+    }
+  });
+</script>
+<style>
+  .contact { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); padding-bottom: clamp(72px, 10vw, 140px); }
+  .cform { display: flex; flex-direction: column; gap: 22px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .row--3 { grid-template-columns: 1fr 1fr 1fr; }
+  .f { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink-soft); }
+  .f em { font-style: normal; opacity: 0.8; }
+  .f input, .f select, .f textarea { font-size: 16px; color: var(--charcoal); background: transparent; border: 0; border-bottom: 1px solid var(--taupe); border-radius: 0; padding: 10px 0; min-height: 46px; -webkit-appearance: none; appearance: none; }
+  .f textarea { border: 1px solid var(--taupe); padding: 12px; resize: vertical; }
+  .f input:focus-visible, .f select:focus-visible, .f textarea:focus-visible { outline: none; border-color: var(--espresso); box-shadow: 0 1px 0 var(--espresso); }
+  .hp { position: absolute; left: -9999px; }
+  .fine { font-size: 13px; color: var(--ink-soft); margin: 0; }
+  .cform .btn { align-self: flex-start; }
+  .cform-status { margin: 0; font-size: 15px; }
+  .c-side figure { margin: 0 0 28px; }
+  .c-side :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .c-side h2 { font-size: 34px; margin-bottom: 14px; }
+  .c-side > p { color: var(--ink-soft); }
+  .c-direct { margin-top: 28px; }
+  .c-addr { margin-top: 28px; font-size: 14px; }
+  @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } .row, .row--3 { grid-template-columns: 1fr; } }
+</style>

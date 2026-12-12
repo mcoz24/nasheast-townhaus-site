@@ -1,0 +1,216 @@
+---
+import '../styles/global.css';
+import Wordmark from '../components/Wordmark.astro';
+import Analytics from '../components/Analytics.astro';
+import site from '../data/site.json';
+import reviews from '../data/reviews.json';
+import { getImage } from 'astro:assets';
+import { photo } from '../lib/photos';
+import bodoniUrl from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2?url';
+import jostUrl from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  overlay?: boolean;
+  ogImage?: string;
+  noindex?: boolean;
+  hideStickyCta?: boolean;
+  schema?: object | object[];
+}
+const { title, description, overlay = false, ogImage = 'living-fireplace.jpg', noindex = false, hideStickyCta = false, schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = await getImage({ src: photo(ogImage), width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+const ogUrl = new URL(og.src, Astro.site).href;
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const path = Astro.url.pathname;
+
+const nav = [
+  { href: '/the-townhaus/', label: 'The Townhaus' },
+  { href: '/gallery/', label: 'Gallery' },
+  { href: '/explore-nashville/', label: 'Explore Nashville' },
+  ...(reviews.reviews.length ? [{ href: '/reviews/', label: 'Reviews' }] : []),
+  { href: '/faq/', label: 'FAQ' },
+  { href: '/contact/', label: 'Contact' },
+];
+const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+---
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#f7f5f0" />
+  <link rel="preload" href={bodoniUrl} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={jostUrl} as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {site.analytics.googleSiteVerification && <meta name="google-site-verification" content={site.analytics.googleSiteVerification} />}
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <script is:inline>document.documentElement.classList.replace('no-js','js')</script>
+  {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  <slot name="head" />
+</head>
+<body class={overlay ? 'has-overlay' : ''}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hdr" data-overlay={overlay ? 'true' : 'false'}>
+    <div class="hdr-in">
+      <a href="/" class="hdr-logo" aria-label="Nasheast Townhaus, home"><Wordmark /></a>
+      <nav class="hdr-nav" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <a href="/book/" class="btn hdr-cta" data-track="check_availability" data-track-where="header">Check availability</a>
+      <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Menu</span><i></i><i></i></button>
+    </div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="/">Home</a>
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+    <a href="/book/" class="btn btn--light" data-track="check_availability" data-track-where="menu">Check availability</a>
+  </div>
+
+  <main id="main"><slot /></main>
+
+  <footer class="ftr">
+    <div class="wrap ftr-grid">
+      <div class="ftr-brand">
+        <Wordmark class="ftr-wm" />
+        <p>A contemporary four-bedroom townhouse with a rooftop deck in East Nashville, Tennessee. Sleeps 10.</p>
+        <a href="/book/" class="btn btn--light" data-track="check_availability" data-track-where="footer">Check availability</a>
+      </div>
+      <nav class="ftr-nav" aria-label="Footer">
+        <a href="/the-townhaus/">The Townhaus</a>
+        <a href="/gallery/">Gallery</a>
+        <a href="/explore-nashville/">Explore Nashville</a>
+        {reviews.reviews.length > 0 && <a href="/reviews/">Reviews</a>}
+        <a href="/faq/">FAQ</a>
+        <a href="/contact/">Contact</a>
+        <a href="/book/">Book your stay</a>
+      </nav>
+      <div class="ftr-meta">
+        <p>East Nashville, TN {site.location.postalCode}<br />Exact address shared after booking.</p>
+        {site.contact.email && <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>}
+        {site.contact.phone && <p><a href={`tel:${site.contact.phone.replace(/[^+\d]/g, '')}`}>{site.contact.phone}</a></p>}
+        <p class="ftr-social">
+          {site.contact.instagram && <a href={site.contact.instagram} rel="noopener">Instagram</a>}
+          {site.contact.facebook && <a href={site.contact.facebook} rel="noopener">Facebook</a>}
+        </p>
+      </div>
+    </div>
+    <div class="wrap ftr-base">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span>Secure reservations powered by Hospitable</span>
+      <button type="button" class="ftr-privacy" data-consent-open>Privacy choices</button>
+    </div>
+  </footer>
+
+  {!hideStickyCta && (
+    <div class="sticky-cta" aria-hidden="false">
+      <span class="sticky-facts">10 guests, 4 bedrooms, rooftop</span>
+      <a href="/book/" class="btn" data-track="check_availability" data-track-where="sticky">Check availability</a>
+    </div>
+  )}
+
+  <Analytics />
+
+  <script>
+    const hdr = document.querySelector<HTMLElement>('.hdr')!;
+    const onScroll = () => hdr.classList.toggle('is-solid', window.scrollY > 40);
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+
+    const btn = document.querySelector<HTMLButtonElement>('.hdr-menu')!;
+    const menu = document.getElementById('menu')!;
+    const setMenu = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      document.body.classList.toggle('menu-open', open);
+      if (open) menu.querySelector<HTMLAnchorElement>('a')?.focus();
+    };
+    btn.addEventListener('click', () => setMenu(menu.hidden));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); btn.focus(); } });
+
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // Sticky mobile CTA appears once the visitor scrolls past the first screen
+    const sticky = document.querySelector<HTMLElement>('.sticky-cta');
+    if (sticky) {
+      const upd = () => sticky.classList.toggle('is-on', window.scrollY > window.innerHeight * 0.6);
+      upd(); addEventListener('scroll', upd, { passive: true });
+    }
+  </script>
+</body>
+</html>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: var(--ivory); color: var(--charcoal); transition: background 0.5s var(--ease), color 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+  .hdr[data-overlay='true'] { position: fixed; inset: 0 0 auto; background: transparent; color: var(--ivory); }
+  .hdr[data-overlay='true']::before { content: ''; position: absolute; inset: 0 0 -40px; background: linear-gradient(rgb(20 18 16 / 0.45), transparent); pointer-events: none; transition: opacity 0.5s; }
+  .hdr.is-solid { background: rgb(247 245 240 / 0.94); color: var(--charcoal); box-shadow: 0 1px 0 var(--line); backdrop-filter: blur(10px); }
+  .hdr.is-solid::before { opacity: 0; }
+  .hdr-in { position: relative; height: 100%; max-width: var(--max); margin: auto; padding-inline: var(--gutter); display: flex; align-items: center; gap: 28px; }
+  .hdr-logo { text-decoration: none; font-size: 19px; margin-right: auto; }
+  .hdr-nav { display: flex; gap: 26px; font-size: 15px; letter-spacing: 0.02em; }
+  .hdr-nav a { text-decoration: none; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease); }
+  .hdr-nav a:hover, .hdr-nav a[aria-current] { background-size: 100% 1px; }
+  .hdr-cta { min-height: 44px; padding: 0 20px; font-size: 14px; }
+  .hdr[data-overlay='true']:not(.is-solid) .hdr-cta { --b: var(--ivory); color: var(--charcoal); }
+  .hdr[data-overlay='true']:not(.is-solid) .hdr-cta::after { background: var(--brass); }
+  .hdr-menu { display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; position: relative; }
+  .hdr-menu i { position: absolute; left: 10px; right: 10px; height: 1.5px; background: currentColor; transition: transform 0.4s var(--ease); }
+  .hdr-menu i:first-of-type { top: 17px; } .hdr-menu i:last-of-type { top: 26px; }
+  .hdr-menu[aria-expanded='true'] i:first-of-type { transform: translateY(4.5px) rotate(45deg); }
+  .hdr-menu[aria-expanded='true'] i:last-of-type { transform: translateY(-4.5px) rotate(-45deg); }
+
+  .menu { position: fixed; inset: var(--header-h) 0 0; z-index: 49; background: var(--charcoal); color: var(--ivory); padding: 32px var(--gutter) calc(32px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: space-between; animation: menu-in 0.5s var(--ease); }
+  .menu[hidden] { display: none; }
+  .menu nav { display: flex; flex-direction: column; }
+  .menu nav a { font: 400 clamp(30px, 8vw, 44px)/1.25 var(--serif); text-decoration: none; padding: 6px 0; }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
+  :global(body.menu-open) { overflow: hidden; }
+  :global(body.menu-open) .hdr { background: var(--charcoal); color: var(--ivory); box-shadow: none; }
+
+  @media (max-width: 1080px) { .hdr-nav { display: none; } .hdr-menu { display: block; } }
+  @media (max-width: 560px) { .hdr-cta { display: none; } .hdr-logo { font-size: 16px; } }
+
+  .ftr { background: var(--charcoal); color: var(--ivory); padding-top: clamp(64px, 9vw, 120px); }
+  .ftr-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; padding-bottom: 64px; }
+  .ftr-brand p { color: rgb(247 245 240 / 0.7); max-width: 30em; margin: 20px 0 28px; }
+  .ftr :global(.ftr-wm) { font-size: 26px; }
+  .ftr-nav { display: flex; flex-direction: column; gap: 10px; }
+  .ftr-nav a, .ftr-meta a { text-decoration: none; color: rgb(247 245 240 / 0.85); }
+  .ftr-nav a:hover, .ftr-meta a:hover { color: var(--brass); }
+  .ftr-meta { color: rgb(247 245 240 / 0.7); font-size: 15px; }
+  .ftr-social { display: flex; gap: 18px; }
+  .ftr-base { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-block: 24px calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid rgb(247 245 240 / 0.14); font-size: 13px; color: rgb(247 245 240 / 0.6); }
+  .ftr-privacy { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font-size: 13px; margin-left: auto; }
+  @media (max-width: 820px) { .ftr-grid { grid-template-columns: 1fr; gap: 36px; } .ftr-privacy { margin-left: 0; } }
+
+  .sticky-cta { display: none; }
+  @media (max-width: 820px) {
+    .sticky-cta { display: flex; position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; align-items: center; justify-content: space-between; gap: 12px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: rgb(247 245 240 / 0.96); backdrop-filter: blur(10px); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); transition: transform 0.5s var(--ease); }
+    .sticky-cta.is-on { transform: none; }
+    .sticky-cta .btn { min-height: 48px; padding: 0 20px; font-size: 14px; flex: none; }
+    .sticky-facts { font-size: 14px; color: var(--ink-soft); line-height: 1.3; }
+    :global(body) { padding-bottom: 0; }
+    .ftr-base { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  }
+</style>

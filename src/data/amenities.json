@@ -1,0 +1,10 @@
+{
+  "groups": [
+    { "title": "Living", "items": ["Wifi", "TV", "Sound system", "Indoor fireplace", "Dedicated workspace", "Air conditioning", "Central heating"] },
+    { "title": "Kitchen and dining", "items": ["Full kitchen", "Oven", "Stove", "Microwave", "Refrigerator", "Freezer", "Mini fridge", "Dishwasher", "Coffee maker", "Coffee", "Blender", "Toaster", "Baking sheet", "Wine glasses", "Pots and pans, oil, salt and pepper", "Dishes and silverware"] },
+    { "title": "Bedrooms and laundry", "items": ["Bed linens", "Extra pillows and blankets", "Room-darkening shades", "Hangers", "Clothing storage", "Washing machine", "Dryer", "Iron"] },
+    { "title": "Bathrooms", "items": ["Bathtub", "Hot water", "Shampoo", "Conditioner", "Body soap", "Shower gel", "Hair dryer", "Towels, toilet paper and essentials"] },
+    { "title": "Outdoors and parking", "items": ["Rooftop deck with outdoor seating", "Free parking on premises"] },
+    { "title": "Safety", "items": ["Smoke detector", "Carbon monoxide detector"] }
+  ]
+}

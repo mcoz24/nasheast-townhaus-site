@@ -1,0 +1,200 @@
+# Pages CMS (https://app.pagescms.org): the phone-friendly editor for this website.
+# Each section below is one screen in the editor. Saving publishes automatically.
+media:
+  input: src/assets/photos
+  output: src/assets/photos
+
+content:
+  - name: site
+    label: Website basics
+    type: file
+    path: src/data/site.json
+    fields:
+      - { name: name, type: string, label: Business name, required: true }
+      - { name: url, type: string, label: Website address, description: "Keep as https://nasheasttownhaus.com" }
+      - { name: headline, type: string, label: Homepage headline, required: true }
+      - { name: intro, type: text, label: Homepage introduction, required: true }
+      - name: heroPhotos
+        label: Homepage slideshow photos
+        description: The first photo appears first. Use wide (landscape) photos.
+        type: image
+        list: { min: 1, max: 6 }
+      - name: facts
+        label: Quick facts under the headline
+        type: string
+        list: { min: 1, max: 5 }
+      - { name: maxGuests, type: number, label: Maximum guests }
+      - { name: bedrooms, type: number, label: Bedrooms }
+      - { name: beds, type: number, label: Beds }
+      - { name: bathrooms, type: number, label: Bathrooms }
+      - { name: levels, type: number, label: Levels }
+      - { name: checkIn, type: string, label: Check-in time, description: "Must match Hospitable." }
+      - { name: checkOut, type: string, label: Checkout time, description: "Must match Hospitable." }
+      - { name: broadwayDrive, type: string, label: Drive time to Broadway (wording) }
+      - name: booking
+        label: Hospitable booking widget
+        description: "Only change these with the values from Hospitable > Direct Bookings > Website > Copy widget code."
+        type: object
+        fields:
+          - { name: siteUuid, type: string, label: Site ID (data-site-uuid) }
+          - { name: propertyId, type: string, label: Property ID (data-property-id) }
+          - { name: theme, type: string, label: Theme }
+      - name: contact
+        label: Contact details and links
+        type: object
+        fields:
+          - { name: email, type: string, label: Public email (optional) }
+          - { name: phone, type: string, label: Public phone (optional) }
+          - { name: instagram, type: string, label: Instagram link (optional) }
+          - { name: facebook, type: string, label: Facebook link (optional) }
+          - { name: airbnbUrl, type: string, label: Airbnb listing link (optional) }
+          - { name: vrboUrl, type: string, label: Vrbo listing link (optional) }
+          - { name: formAccessKey, type: string, label: Inquiry form key (Web3Forms) }
+          - { name: _formHelp, type: string, hidden: true }
+      - name: analytics
+        label: Analytics and advertising
+        description: Paste IDs only. Leave blank to turn off.
+        type: object
+        fields:
+          - { name: ga4Id, type: string, label: Google Analytics 4 ID (G-...) }
+          - { name: metaPixelId, type: string, label: Meta Pixel ID }
+          - { name: googleAdsId, type: string, label: Google Ads ID (AW-...) }
+          - { name: googleAdsBookingLabel, type: string, label: Google Ads conversion label }
+          - { name: googleSiteVerification, type: string, label: Google Search Console verification code }
+      - name: location
+        label: Location (approximate only)
+        type: object
+        fields:
+          - { name: area, type: string }
+          - { name: city, type: string }
+          - { name: region, type: string }
+          - { name: postalCode, type: string }
+          - { name: approxLat, type: number, description: "Approximate. Never enter the exact address." }
+          - { name: approxLng, type: number }
+
+  - name: spaces
+    label: Rooms and spaces
+    type: file
+    path: src/data/spaces.json
+    fields:
+      - name: spaces
+        label: Spaces
+        type: object
+        list: true
+        fields:
+          - { name: id, type: string, label: Short ID (no spaces), required: true }
+          - { name: label, type: string, label: Tab name, required: true }
+          - { name: title, type: string, label: Heading, required: true }
+          - { name: body, type: text, label: Description, required: true }
+          - { name: photos, type: image, label: Photos (first is the large one), list: { min: 1, max: 6 } }
+      - name: sleeping
+        label: Sleeping arrangements
+        description: "Optional. Example: Room = Primary suite, Beds = 1 king. Shown on The Townhaus page."
+        type: object
+        list: true
+        fields:
+          - { name: room, type: string, label: Room }
+          - { name: beds, type: string, label: Beds }
+      - { name: layout, type: text, label: Floors and stairs note }
+
+  - name: gallery
+    label: Photo gallery
+    type: file
+    path: src/data/gallery.json
+    fields:
+      - name: photos
+        label: Photos (drag to reorder)
+        type: object
+        list: true
+        fields:
+          - { name: image, type: image, label: Photo, required: true }
+          - name: category
+            label: Room filter
+            type: select
+            options:
+              values:
+                - { value: living, label: Living }
+                - { value: kitchen, label: Kitchen and dining }
+                - { value: bedrooms, label: Bedrooms }
+                - { value: bathrooms, label: Bathrooms }
+                - { value: rooftop, label: Rooftop }
+                - { value: details, label: Details }
+                - { value: exterior, label: Exterior }
+          - { name: alt, type: string, label: Short description (for search and screen readers), required: true }
+
+  - name: amenities
+    label: Amenities
+    type: file
+    path: src/data/amenities.json
+    fields:
+      - name: groups
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string, label: Group name }
+          - { name: items, type: string, label: Amenities, list: true }
+
+  - name: faq
+    label: FAQ
+    type: file
+    path: src/data/faq.json
+    fields:
+      - name: groups
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string, label: Section }
+          - name: items
+            label: Questions
+            type: object
+            list: true
+            fields:
+              - { name: q, type: string, label: Question }
+              - { name: a, type: text, label: Answer }
+
+  - name: reviews
+    label: Guest reviews
+    type: file
+    path: src/data/reviews.json
+    fields:
+      - { name: note, type: string, hidden: true }
+      - name: rating
+        label: Overall rating (optional)
+        type: object
+        fields:
+          - { name: value, type: string, label: "Rating, e.g. 4.9" }
+          - { name: count, type: string, label: Number of reviews }
+          - { name: source, type: string, label: "Where from, e.g. Airbnb" }
+      - name: reviews
+        label: Reviews (paste real reviews word for word)
+        type: object
+        list: true
+        fields:
+          - { name: text, type: text, label: Review, required: true }
+          - { name: name, type: string, label: Guest first name, required: true }
+          - { name: date, type: string, label: "Month and year, e.g. October 2026" }
+          - { name: source, type: string, label: "Platform, e.g. Airbnb" }
+
+  - name: explore
+    label: Neighborhood guide
+    type: file
+    path: src/data/explore.json
+    fields:
+      - { name: intro, type: text, label: Introduction }
+      - { name: updated, type: string, label: Last reviewed (month and year) }
+      - name: places
+        type: object
+        list: true
+        fields:
+          - { name: name, type: string }
+          - { name: category, type: string }
+          - { name: area, type: string }
+          - { name: lat, type: number, label: Latitude (from Google Maps) }
+          - { name: lng, type: number, label: Longitude }
+          - { name: note, type: text, label: Description }
+      - name: itineraries
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: steps, type: string, list: true }
