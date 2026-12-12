@@ -15,7 +15,7 @@ export function photo(name: string): ImageMetadata {
 
 export function altFor(name: string): string {
   const key = (name || '').split('/').pop()!.toLowerCase();
-  return gallery.photos.find((p) => p.image.split('/').pop()!.toLowerCase() === key)?.alt ?? 'Nasheast Townhaus';
+  return gallery.photos.find((p) => p.image.split('/').pop()!.toLowerCase() === key)?.alt ?? 'Nash East Townhaus';
 }
 
 export function milesBetween(a: [number, number], b: [number, number]) {

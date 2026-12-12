@@ -1,6 +1,6 @@
-# Nasheast Townhaus website
+# Nash East Townhaus website
 
-Direct-booking website for Nasheast Townhaus, a 4-bedroom, 3.5-bath townhouse with a rooftop deck in East Nashville (sleeps 10).
+Direct-booking website for Nash East Townhaus, a 4-bedroom, 3.5-bath townhouse with a rooftop deck in East Nashville (sleeps 10).
 
 - **Live site today:** https://nasheasttownhaus.com (Hospitable Direct website builder, unchanged by this project)
 - **This repository:** the redesigned site, built to replace it after approval

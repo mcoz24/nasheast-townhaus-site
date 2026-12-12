@@ -10,7 +10,7 @@ const links = [
   site.contact.vrboUrl && { href: site.contact.vrboUrl, label: 'Read our reviews on Vrbo' },
 ].filter(Boolean) as { href: string; label: string }[];
 ---
-<Layout overlay title="Guest Reviews" description="Verified reviews from guests who have stayed at Nasheast Townhaus in East Nashville." noindex={!has}>
+<Layout overlay title="Guest Reviews" description="Verified reviews from guests who have stayed at Nash East Townhaus in East Nashville." noindex={!has}>
   <PageHead kicker="Guest reviews" title="In our guests' words" intro={reviews.rating.value ? `Rated ${reviews.rating.value} from ${reviews.rating.count} reviews on ${reviews.rating.source}.` : 'Reviews from guests who have stayed at the townhouse, shared word for word.'} />
   <section class="wrap" style="padding-bottom:clamp(72px,10vw,140px)">
     {has ? <ReviewList /> : <p class="lede">Guest reviews will appear here soon.</p>}

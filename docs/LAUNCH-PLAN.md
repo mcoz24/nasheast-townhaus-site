@@ -21,7 +21,7 @@ Nothing on the live site, DNS, Hospitable or billing has been changed. Every ste
 The preview uses the same widget IDs as the current site, which already works on any website. For launch, Hospitable recommends a self-hosted widget code:
 
 1. Hospitable > **Direct Bookings > Website** > add a site and choose **Self-hosted**.
-2. Tick Nasheast Townhaus and make sure the property URL is `https://nasheasttownhaus.com/book/`.
+2. Tick Nash East Townhaus and make sure the property URL is `https://nasheasttownhaus.com/book/`.
 3. Click **Copy widget code**. It contains `data-site-uuid="..."` and `data-property-id="..."`.
 4. Put those two values in Pages CMS > Website basics > Hospitable booking widget, and save.
 5. Test in a private browser window: select dates, check the price, open checkout. Don't submit a real request.

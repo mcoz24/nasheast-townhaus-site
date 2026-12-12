@@ -68,7 +68,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   <a class="skip" href="#main">Skip to content</a>
   <header class="hdr" data-overlay={overlay ? 'true' : 'false'}>
     <div class="hdr-in">
-      <a href="/" class="hdr-logo" aria-label="Nasheast Townhaus, home"><Wordmark /></a>
+      <a href="/" class="hdr-logo" aria-label="Nash East Townhaus, home"><Wordmark /></a>
       <nav class="hdr-nav" aria-label="Main">
         {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
       </nav>

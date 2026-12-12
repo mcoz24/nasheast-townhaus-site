@@ -8,7 +8,7 @@ const schema = {
   mainEntity: faq.groups.flatMap((g) => g.items).map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
 };
 ---
-<Layout overlay title="FAQ: Booking, Check-in, Parking and House Rules" description="Answers about booking Nasheast Townhaus direct: check-in and checkout times, parking, cancellation, payment, guest capacity, house rules and accessibility." schema={schema}>
+<Layout overlay title="FAQ: Booking, Check-in, Parking and House Rules" description="Answers about booking Nash East Townhaus direct: check-in and checkout times, parking, cancellation, payment, guest capacity, house rules and accessibility." schema={schema}>
   <PageHead kicker="Questions" title="Before you book" intro="Everything guests usually ask us. If your question isn't here, send us a message." />
   <div class="wrap faq">
     {faq.groups.map((g) => (

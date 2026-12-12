@@ -1,4 +1,4 @@
-# Owner guide: running Nasheast Townhaus from your iPhone
+# Owner guide: running Nash East Townhaus from your iPhone
 
 You can run everything from your phone. There are only two places to remember:
 
@@ -19,7 +19,7 @@ Keep using the Hospitable app exactly as you do now. The new website shows Hospi
 | Message a guest | Inbox |
 | Block dates | Calendar, tap the dates, Block |
 | Change nightly prices | Calendar, tap the dates, edit price (or your dynamic pricing tool) |
-| Change cleaning fee, minimum stay, cancellation policy, house rules | Properties, Nasheast Townhaus (and Direct Bookings settings) |
+| Change cleaning fee, minimum stay, cancellation policy, house rules | Properties, Nash East Townhaus (and Direct Bookings settings) |
 | Get notified of new bookings | Hospitable app notifications (turn on in iPhone Settings > Notifications > Hospitable) |
 
 Prices, fees, taxes and availability on the website update by themselves, because they come straight from Hospitable.

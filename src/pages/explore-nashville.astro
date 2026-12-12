@@ -11,8 +11,8 @@ const places = explore.places.map((p) => ({ ...p, miles: milesBetween(home, [p.l
 const mapData = { home, places: places.map(({ name, lat, lng, category }) => ({ name, lat, lng, category })) };
 ---
 <Layout overlay
-  title="Explore Nashville: An East Nashville Guide from Nasheast Townhaus"
-  description="Where to eat, drink, hear live music and explore near Nasheast Townhaus in East Nashville, from Five Points and Riverside Village to Broadway, about 13 minutes away by car."
+  title="Explore Nashville: An East Nashville Guide from Nash East Townhaus"
+  description="Where to eat, drink, hear live music and explore near Nash East Townhaus in East Nashville, from Five Points and Riverside Village to Broadway, about 13 minutes away by car."
   ogImage="opry-print.jpg"
 >
   <PageHead kicker="Explore Nashville" title="The neighborhood guide" intro={explore.intro} />
@@ -83,7 +83,7 @@ const mapData = { home, places: places.map(({ name, lat, lng, category }) => ({ 
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
     L.circle(d.home, { radius: 450, color: '#493b32', weight: 1, fillColor: '#493b32', fillOpacity: 0.22 })
-      .addTo(map).bindTooltip('Nasheast Townhaus (general area)', { permanent: true, direction: 'top', className: 'nt-tip nt-tip--home' });
+      .addTo(map).bindTooltip('Nash East Townhaus (general area)', { permanent: true, direction: 'top', className: 'nt-tip nt-tip--home' });
     const pts: [number, number][] = [d.home];
     for (const p of d.places) {
       pts.push([p.lat, p.lng]);
