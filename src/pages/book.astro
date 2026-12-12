@@ -29,7 +29,7 @@ import site from '../data/site.json';
 <style>
   .book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: 'head widget' 'more widget'; gap: 0 clamp(32px, 5vw, 80px); padding-block: clamp(40px, 6vw, 88px) clamp(72px, 9vw, 120px); align-items: start; }
   .book-head { grid-area: head; }
-  .book-widget { grid-area: widget; position: sticky; top: calc(var(--header-h) + 20px); }
+  .book-widget { grid-area: widget; }
   .book-more { grid-area: more; }
   .book h1 { font-size: clamp(42px, 6vw, 76px); margin-bottom: 22px; }
   .book .lede { margin-bottom: 30px; }
