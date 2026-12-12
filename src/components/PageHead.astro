@@ -1,10 +1,12 @@
 ---
 import Photo from './Photo.astro';
+import Facade from './Facade.astro';
 interface Props { title: string; intro?: string; kicker?: string; photo?: string; }
 const { title, intro, kicker, photo } = Astro.props;
 ---
-<header class={`ph ${photo ? 'ph--photo' : ''}`}>
+<header class={`ph ${photo ? 'ph--photo' : 'ph--siding siding'}`}>
   {photo && <div class="ph-media"><Photo name={photo} alt="" eager sizes="100vw" /></div>}
+  {!photo && <div class="ph-facade" aria-hidden="true"><Facade /></div>}
   <div class="wrap ph-copy">
     {kicker && <p class="kicker">{kicker}</p>}
     <h1>{title}</h1>
@@ -16,6 +18,11 @@ const { title, intro, kicker, photo } = Astro.props;
   .ph { padding: clamp(56px, 9vw, 120px) 0 clamp(40px, 6vw, 80px); }
   .ph h1 { font-size: clamp(42px, 7vw, 88px); max-width: 14ch; margin-bottom: 24px; }
   .ph--photo { position: relative; min-height: 72svh; display: flex; align-items: flex-end; color: var(--ivory); margin-top: calc(var(--header-h) * -1); padding-top: calc(var(--header-h) + 80px); overflow: hidden; }
+  .ph--siding { position: relative; margin-top: calc(var(--header-h) * -1); padding-top: calc(var(--header-h) + clamp(56px, 8vw, 110px)); overflow: hidden; }
+  .ph--siding .lede { color: rgb(247 245 240 / 0.78); }
+  .ph--siding .kicker { color: var(--brass); }
+  .ph-facade { position: absolute; right: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); bottom: -1px; width: clamp(120px, 13vw, 180px); color: var(--brass); --win: var(--charcoal); opacity: 0.9; }
+  @media (max-width: 760px) { .ph-facade { width: 150px; right: -24px; opacity: 0.35; } }
   .ph-media { position: absolute; inset: 0; }
   .ph-media :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .ph--photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(20 18 16 / 0.3), rgb(20 18 16 / 0.7)); }

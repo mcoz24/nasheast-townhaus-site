@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Photo from '../components/Photo.astro';
 import site from '../data/site.json';
 ---
-<Layout title="Contact Us" description="Questions about Nasheast Townhaus or your dates? Send the hosts a message, or check live availability and book direct.">
+<Layout overlay title="Contact Us" description="Questions about Nasheast Townhaus or your dates? Send the hosts a message, or check live availability and book direct.">
   <PageHead kicker="Contact" title="Talk to your hosts" intro="Planning a group trip, wondering about a longer stay, or just want to ask a question before you book? Send us a note and we'll reply by email." />
   <section class="wrap contact">
     <form class="cform" method="POST" action="https://api.web3forms.com/submit" data-contact data-ready={site.contact.formAccessKey ? 'true' : 'false'}>

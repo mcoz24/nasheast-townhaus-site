@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import Photo from '../components/Photo.astro';
+import Facade from '../components/Facade.astro';
 import site from '../data/site.json';
 import spaces from '../data/spaces.json';
 import amenities from '../data/amenities.json';
@@ -15,15 +16,15 @@ const sleeping = ((spaces as { sleeping?: Sleep[] }).sleeping ?? []).filter((s) 
   overlay
   ogImage="living-dining-open-plan.jpg"
 >
-  <PageHead photo="living-dining-open-plan.jpg" kicker="The Townhaus" title="A modern home, built for groups." intro="Contemporary design, warm materials and space for everyone, a short drive from downtown Nashville.">
+  <PageHead photo="living-dining-open-plan.jpg" kicker="The Townhaus" title="Inside the townhouse" intro="Four bedrooms, two living rooms, a full kitchen and a rooftop deck, a short drive from downtown Nashville.">
     <ul class="facts th-facts">{site.facts.map((f) => <li>{f}</li>)}</ul>
   </PageHead>
 
   <section class="band th-intro">
     <div class="wrap th-intro-grid">
-      <p class="th-big reveal">Black-framed windows, warm oak floors and soft neutral rooms set the tone. The townhouse is arranged over four levels, so groups can spread out during the day and gather again for dinner, a game of cornhole or a nightcap by the fire.</p>
+      <p class="th-big reveal">Black-framed windows, oak floors and neutral rooms throughout. The townhouse is arranged over four levels, which gives a group room to spread out.</p>
       <div class="th-side reveal">
-        <p>Whether you're here for a friends' getaway, a family trip, a game or a show, the layout gives everyone a little privacy: two separate living rooms, four bedrooms and three and a half bathrooms.</p>
+        <p>Two separate living rooms, four bedrooms and three and a half bathrooms suit families and groups of friends visiting for a game, a show or a long weekend.</p>
         <a class="btn" href="/book/" data-track="check_availability" data-track-where="townhaus-intro">Check availability</a>
       </div>
     </div>
@@ -32,7 +33,7 @@ const sleeping = ((spaces as { sleeping?: Sleep[] }).sleeping ?? []).filter((s) 
   {spaces.spaces.map((s, i) => (
     <section class={`band room ${i % 2 ? 'room--flip band--linen' : ''}`} id={s.id} aria-labelledby={`h-${s.id}`}>
       <div class="wrap room-grid">
-        <figure class="room-main reveal"><Photo name={s.photos[0]} sizes="(max-width: 860px) 100vw, 58vw" /></figure>
+        <figure class="room-main casing reveal"><Photo name={s.photos[0]} sizes="(max-width: 860px) 100vw, 58vw" /></figure>
         <div class="room-copy reveal">
           <p class="kicker">{s.label}</p>
           <h2 id={`h-${s.id}`}>{s.title}</h2>
@@ -63,6 +64,7 @@ const sleeping = ((spaces as { sleeping?: Sleep[] }).sleeping ?? []).filter((s) 
         <p class="lede">If anyone in your group has limited mobility, message us before booking and we'll talk through the layout with you.</p>
         <a class="link" href="/contact/">Ask a question</a>
       </div>
+      <div class="levels-draw" aria-hidden="true"><Facade /></div>
     </div>
   </section>
 
@@ -82,7 +84,7 @@ const sleeping = ((spaces as { sleeping?: Sleep[] }).sleeping ?? []).filter((s) 
 
   <section class="band band--linen th-cta">
     <div class="wrap th-cta-in">
-      <h2>See the live calendar and your full price.</h2>
+      <h2>See open dates and the full price.</h2>
       <a class="btn" href="/book/" data-track="check_availability" data-track-where="townhaus-footer">Check availability</a>
     </div>
   </section>
@@ -118,6 +120,9 @@ const sleeping = ((spaces as { sleeping?: Sleep[] }).sleeping ?? []).filter((s) 
 
   .levels-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); }
   .levels h2 { max-width: 11ch; }
+  .levels { padding-bottom: 0; overflow: hidden; }
+  .levels-grid > div:not(.levels-draw) { padding-bottom: clamp(48px, 7vw, 100px); }
+  .levels-draw { grid-column: 1 / -1; width: min(300px, 60%); justify-self: end; color: var(--brass); --win: var(--charcoal); margin-top: -40px; }
   .levels .link { color: var(--ivory); }
   @media (max-width: 860px) { .levels-grid { grid-template-columns: 1fr; } }
 

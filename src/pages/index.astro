@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Photo from '../components/Photo.astro';
 import QuickBook from '../components/QuickBook.astro';
 import ReviewList from '../components/ReviewList.astro';
+import Facade from '../components/Facade.astro';
 import site from '../data/site.json';
 import spaces from '../data/spaces.json';
 import explore from '../data/explore.json';
@@ -85,16 +86,34 @@ const amenityCount = amenities.groups.reduce((n, g) => n + g.items.length, 0);
     <div class="wrap intro-grid">
       <div class="intro-text reveal">
         <p class="kicker">The Townhaus</p>
-        <h2>Room for everyone, and a rooftop to bring them back together.</h2>
-        <p class="lede">Four bedrooms, two living rooms and a private rooftop deck, set across four levels in one of Nashville's most loved neighborhoods. Spend the day on Broadway, then come home to a fire, a full kitchen and enough space that nobody has to share a bathroom queue for long.</p>
+        <h2>Four bedrooms, two living rooms and a rooftop deck.</h2>
+        <p class="lede">The townhouse is set over four levels in East Nashville. There's a gas fireplace in the main living room, a full kitchen with an island, a second living room with a wet bar, and three and a half bathrooms for up to ten guests.</p>
         <a class="link" href="/the-townhaus/">See every room</a>
       </div>
-      <figure class="intro-fig reveal">
+      <figure class="intro-fig casing reveal">
         <Photo name="living-lounge-chairs.jpg" sizes="(max-width: 860px) 100vw, 55vw" />
       </figure>
       <figure class="intro-fig2 reveal">
         <Photo name="kitchen-galley.jpg" sizes="(max-width: 860px) 60vw, 26vw" />
       </figure>
+    </div>
+  </section>
+
+  <section class="band--dark house" aria-labelledby="house-h">
+    <div class="wrap house-grid">
+      <div class="house-draw reveal"><Facade title="Line drawing of the townhouse front" /></div>
+      <div class="house-copy reveal">
+        <p class="kicker">The house</p>
+        <h2 id="house-h">Four levels, from the garage to the roof.</h2>
+        <ul class="house-list">
+          <li><span>Rooftop</span>Turf lawn, fire table, cornhole</li>
+          <li><span>Living</span>Two living rooms, gas fireplace, wet bar</li>
+          <li><span>Kitchen</span>Island seating, gas range, espresso machine</li>
+          <li><span>Sleeping</span>Four bedrooms, six beds, bunk room</li>
+          <li><span>Bathing</span>Three and a half baths, soaking tub</li>
+          <li><span>Arriving</span>Free parking on the premises</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -110,7 +129,7 @@ const amenityCount = amenities.groups.reduce((n, g) => n + g.items.length, 0);
       </div>
       {spaces.spaces.map((s, i) => (
         <div class="space" role="tabpanel" id={`panel-${s.id}`} aria-labelledby={`tab-${s.id}`} hidden={i !== 0}>
-          <figure class="space-main"><Photo name={s.photos[0]} sizes="(max-width: 860px) 100vw, 62vw" /></figure>
+          <figure class="space-main casing"><Photo name={s.photos[0]} sizes="(max-width: 860px) 100vw, 62vw" /></figure>
           <div class="space-copy">
             <h3>{s.title}</h3>
             <p>{s.body}</p>
@@ -128,8 +147,8 @@ const amenityCount = amenities.groups.reduce((n, g) => n + g.items.length, 0);
     <div class="roof-media" data-parallax><Photo name="rooftop-wide.jpg" sizes="100vw" widths={[800, 1200, 1600, 2400]} /></div>
     <div class="wrap roof-copy reveal">
       <p class="kicker">Level four</p>
-      <h2 id="roof-h">Evenings belong on the roof.</h2>
-      <p>A private deck with a turf lawn, cornhole, Adirondack chairs and a lounge around the fire table. Bring a drink up as the sun goes down.</p>
+      <h2 id="roof-h">The rooftop deck</h2>
+      <p>A private deck with a turf lawn, cornhole, Adirondack chairs and sectional seating around a fire table.</p>
       <a class="btn btn--light" href="/gallery/#rooftop">See the rooftop</a>
     </div>
   </section>
@@ -138,12 +157,12 @@ const amenityCount = amenities.groups.reduce((n, g) => n + g.items.length, 0);
     <div class="wrap direct-grid">
       <div class="reveal">
         <p class="kicker">Why book direct</p>
-        <h2 id="direct-h">Book with the people who look after the house.</h2>
+        <h2 id="direct-h">Book directly with the owners.</h2>
       </div>
       <dl class="direct-list reveal">
         <div><dt>Talk to your hosts</dt><dd>Questions go straight to the owners who care for the townhouse, before and during your stay.</dd></div>
         <div><dt>The same live calendar</dt><dd>Availability is synced with our Airbnb and Vrbo listings in real time, so the dates you see are the dates that are open.</dd></div>
-        <div><dt>Every cost upfront</dt><dd>The nightly rate, cleaning fee, service fee and taxes are shown before you send a request. No surprises at checkout.</dd></div>
+        <div><dt>Every cost upfront</dt><dd>The nightly rate, cleaning fee, service fee and taxes are shown before you send a request.</dd></div>
         <div><dt>Secure checkout</dt><dd>Reservations and payments are handled by Hospitable, a dedicated vacation rental platform. You won't be charged when you send a request.</dd></div>
       </dl>
     </div>
@@ -163,8 +182,8 @@ const amenityCount = amenities.groups.reduce((n, g) => n + g.items.length, 0);
     <div class="wrap hood-grid">
       <div class="hood-copy reveal">
         <p class="kicker">The neighborhood</p>
-        <h2 id="hood-h">East Nashville, on your doorstep.</h2>
-        <p class="lede">Coffee shops, wine bars and some of the city's best small kitchens are a short drive away, and Broadway is {site.broadwayDrive}.</p>
+        <h2 id="hood-h">East Nashville</h2>
+        <p class="lede">Coffee shops, restaurants and bars in Five Points and Riverside Village are a short drive away, and Broadway is {site.broadwayDrive}.</p>
         <a class="link" href="/explore-nashville/">Explore Nashville</a>
       </div>
       <ol class="hood-list reveal">
@@ -179,7 +198,7 @@ const amenityCount = amenities.groups.reduce((n, g) => n + g.items.length, 0);
   <section class="final" aria-labelledby="final-h">
     <div class="final-media"><Photo name="rooftop-fire-table.jpg" alt="" sizes="100vw" /></div>
     <div class="wrap final-copy">
-      <h2 id="final-h">Your Nashville weekend starts here.</h2>
+      <h2 id="final-h">Check availability</h2>
       <p>Choose your dates to see live availability and the full price, including fees and taxes.</p>
       <QuickBook id="final-qb" />
       <p class="final-small">{amenityCount}+ amenities, check-in after {site.checkIn}, checkout by {site.checkOut}.</p>
@@ -267,7 +286,7 @@ const amenityCount = amenities.groups.reduce((n, g) => n + g.items.length, 0);
   .intro-text h2 { margin-bottom: 28px; }
   .intro-text .lede { margin-bottom: 32px; }
   .intro-fig { grid-column: 7 / span 6; grid-row: 1 / span 2; margin: 0; }
-  .intro-fig2 { grid-column: 5 / span 3; grid-row: 2; margin: -16vw 0 0; position: relative; border: 12px solid var(--ivory); }
+  .intro-fig2 { grid-column: 6 / span 3; grid-row: 2; margin: -16vw 0 0; position: relative; border: 12px solid var(--ivory); }
   .intro-fig :global(img), .intro-fig2 :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
   .intro-fig2 :global(img) { aspect-ratio: 1; }
   @media (max-width: 860px) {
@@ -275,6 +294,16 @@ const amenityCount = amenities.groups.reduce((n, g) => n + g.items.length, 0);
     .intro-fig { grid-row: auto; }
     .intro-fig2 { grid-column: 5 / -1; grid-row: auto; margin-top: -90px; }
   }
+
+  .house { padding-block: clamp(72px, 10vw, 140px) 0; overflow: hidden; }
+  .house-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+  .house-draw { color: var(--brass); --win: var(--charcoal); max-width: 380px; justify-self: center; width: 100%; margin-bottom: -1px; }
+  .house-copy { padding-bottom: clamp(72px, 10vw, 140px); }
+  .house-copy h2 { max-width: 13ch; margin-bottom: 36px; }
+  .house-list { list-style: none; margin: 0; padding: 0; }
+  .house-list li { display: grid; grid-template-columns: 7.5em 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid rgb(247 245 240 / 0.16); color: rgb(247 245 240 / 0.82); }
+  .house-list span { font-family: var(--serif); font-style: italic; color: var(--brass); font-size: 19px; }
+  @media (max-width: 860px) { .house-grid { grid-template-columns: 1fr; } .house-draw { order: 2; max-width: 260px; } .house-copy { padding-bottom: 8px; } .house-list li { grid-template-columns: 6.5em 1fr; } }
 
   .spaces-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; margin-bottom: 40px; }
   .spaces-tabs { display: flex; flex-wrap: wrap; gap: 4px 28px; }

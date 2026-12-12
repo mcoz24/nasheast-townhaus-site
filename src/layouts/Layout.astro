@@ -76,7 +76,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
       <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Menu</span><i></i><i></i></button>
     </div>
   </header>
-  <div class="menu" id="menu" hidden>
+  <div class="menu siding" id="menu" hidden>
     <nav aria-label="Mobile">
       <a href="/">Home</a>
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
@@ -86,7 +86,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 
   <main id="main"><slot /></main>
 
-  <footer class="ftr">
+  <footer class="ftr siding">
     <div class="wrap ftr-grid">
       <div class="ftr-brand">
         <Wordmark class="ftr-wm" />
@@ -180,7 +180,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   .hdr-menu[aria-expanded='true'] i:first-of-type { transform: translateY(4.5px) rotate(45deg); }
   .hdr-menu[aria-expanded='true'] i:last-of-type { transform: translateY(-4.5px) rotate(-45deg); }
 
-  .menu { position: fixed; inset: var(--header-h) 0 0; z-index: 49; background: var(--charcoal); color: var(--ivory); padding: 32px var(--gutter) calc(32px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: space-between; animation: menu-in 0.5s var(--ease); }
+  .menu { position: fixed; inset: var(--header-h) 0 0; z-index: 49; color: var(--ivory); padding: 32px var(--gutter) calc(32px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: space-between; animation: menu-in 0.5s var(--ease); }
   .menu[hidden] { display: none; }
   .menu nav { display: flex; flex-direction: column; }
   .menu nav a { font: 400 clamp(30px, 8vw, 44px)/1.25 var(--serif); text-decoration: none; padding: 6px 0; }
@@ -191,7 +191,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   @media (max-width: 1080px) { .hdr-nav { display: none; } .hdr-menu { display: block; } }
   @media (max-width: 560px) { .hdr-cta { display: none; } .hdr-logo { font-size: 16px; } }
 
-  .ftr { background: var(--charcoal); color: var(--ivory); padding-top: clamp(64px, 9vw, 120px); }
+  .ftr { color: var(--ivory); padding-top: clamp(64px, 9vw, 120px); }
   .ftr-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; padding-bottom: 64px; }
   .ftr-brand p { color: rgb(247 245 240 / 0.7); max-width: 30em; margin: 20px 0 28px; }
   .ftr :global(.ftr-wm) { font-size: 26px; }

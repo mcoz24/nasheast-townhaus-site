@@ -10,7 +10,7 @@ const home: [number, number] = [site.location.approxLat, site.location.approxLng
 const places = explore.places.map((p) => ({ ...p, miles: milesBetween(home, [p.lat, p.lng]) })).sort((a, b) => a.miles - b.miles);
 const mapData = { home, places: places.map(({ name, lat, lng, category }) => ({ name, lat, lng, category })) };
 ---
-<Layout
+<Layout overlay
   title="Explore Nashville: An East Nashville Guide from Nasheast Townhaus"
   description="Where to eat, drink, hear live music and explore near Nasheast Townhaus in East Nashville, from Five Points and Riverside Village to Broadway, about 13 minutes away by car."
   ogImage="opry-print.jpg"
@@ -25,7 +25,7 @@ const mapData = { home, places: places.map(({ name, lat, lng, category }) => ({ 
 
   <section class="band places" aria-labelledby="places-h">
     <div class="wrap">
-      <h2 id="places-h" class="reveal">Places we send our guests</h2>
+      <h2 id="places-h" class="reveal">Nearby places</h2>
       <ol class="place-list">
         {places.map((p) => (
           <li class="place reveal">
@@ -44,7 +44,7 @@ const mapData = { home, places: places.map(({ name, lat, lng, category }) => ({ 
 
   <section class="band band--dark itins" aria-labelledby="itin-h">
     <div class="wrap">
-      <h2 id="itin-h" class="reveal">Three ways to spend a day</h2>
+      <h2 id="itin-h" class="reveal">Sample days</h2>
       <div class="itin-grid">
         {explore.itineraries.map((it) => (
           <div class="itin reveal">
@@ -60,8 +60,8 @@ const mapData = { home, places: places.map(({ name, lat, lng, category }) => ({ 
     <div class="wrap ex-cta-grid">
       <figure class="reveal"><Photo name="opry-print.jpg" sizes="(max-width: 860px) 100vw, 40vw" /></figure>
       <div class="reveal">
-        <h2>Come home to the rooftop.</h2>
-        <p class="lede">After a day out, the townhouse is a quiet place to land, with Broadway {site.broadwayDrive}.</p>
+        <h2>Plan your stay</h2>
+        <p class="lede">Broadway is {site.broadwayDrive}. Check open dates and the full price.</p>
         <a class="btn" href="/book/" data-track="check_availability" data-track-where="explore">Check availability</a>
       </div>
     </div>

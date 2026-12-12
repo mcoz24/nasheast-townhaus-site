@@ -3,8 +3,8 @@
     {
       "id": "living",
       "label": "Living",
-      "title": "Two places to gather",
-      "body": "The main living room is built around a modern fireplace, with deep chesterfield sofas, cognac leather chairs and a wall of colorful hat art. A second, sun-filled living room has its own wet bar and beverage fridge, so the night owls and the early risers each get a room of their own.",
+      "title": "Two living rooms",
+      "body": "The main living room is built around a modern fireplace, with deep chesterfield sofas, cognac leather chairs and a wall of colorful hat art. A second, sun-filled living room has its own wet bar and beverage fridge, so a group can spread out.",
       "photos": [
         "src/assets/photos/living-fireplace.jpg",
         "src/assets/photos/lounge-boucle.jpg",
@@ -15,8 +15,8 @@
     {
       "id": "kitchen",
       "label": "Kitchen",
-      "title": "A kitchen for the whole crew",
-      "body": "Quartz counters, a gas range, dishwasher and full-size refrigerator, plus an island with bar seating. Morning coffee is covered with an espresso machine and a drip coffee maker, and the round dining table sits right beside the living room.",
+      "title": "Kitchen and dining",
+      "body": "Quartz counters, a gas range, dishwasher and full-size refrigerator, plus an island with bar seating. There's an espresso machine and a drip coffee maker, and the round dining table sits right beside the living room.",
       "photos": [
         "src/assets/photos/kitchen-galley.jpg",
         "src/assets/photos/dining-wine-fridge.jpg",
@@ -39,7 +39,7 @@
     {
       "id": "bathrooms",
       "label": "Bathrooms",
-      "title": "Bathrooms with a spa feel",
+      "title": "Three and a half bathrooms",
       "body": "Three and a half bathrooms mean shorter queues before dinner. Look for a freestanding soaking tub, a marble-look walk-in rain shower and double vanities, with shampoo, conditioner, body soap and a hair dryer provided.",
       "photos": [
         "src/assets/photos/bath-soaking-tub.jpg",
@@ -51,8 +51,8 @@
     {
       "id": "rooftop",
       "label": "Rooftop",
-      "title": "The rooftop",
-      "body": "Climb to the top for a private deck with a turf lawn, cornhole, Adirondack chairs and a sectional lounge around a fire table. It's the spot for slow coffee in the morning and the last conversation of the night.",
+      "title": "The rooftop deck",
+      "body": "Climb to the top for a private deck with a turf lawn, cornhole, Adirondack chairs and a sectional lounge around a fire table.",
       "photos": [
         "src/assets/photos/rooftop-fire-table.jpg",
         "src/assets/photos/rooftop-wide.jpg",

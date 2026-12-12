@@ -24,7 +24,7 @@ const items = await Promise.all(gallery.photos.map(async (p) => {
   return { ...p, big: big.src, mid: mid.src };
 }));
 ---
-<Layout
+<Layout overlay
   title="Photo Gallery: Inside Nasheast Townhaus, East Nashville"
   description="Browse photos of Nasheast Townhaus: two living rooms, the kitchen, four bedrooms, spa-style bathrooms and the private rooftop deck in East Nashville."
   ogImage="rooftop-wide.jpg"
@@ -49,7 +49,7 @@ const items = await Promise.all(gallery.photos.map(async (p) => {
 
   <section class="band gal-cta">
     <div class="wrap gal-cta-in">
-      <h2>Picture yourself here?</h2>
+      <h2>See open dates</h2>
       <a class="btn" href="/book/" data-track="check_availability" data-track-where="gallery">Check availability</a>
     </div>
   </section>
